@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find angle a · Example 12 · Hanner</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    :root {
+      --ink: #172b38;
+      --teal: #007965;
+      --muted: #526875;
+      --line: #d9e2de;
+      --mint: #e0f4ea;
+      font: 16px/1.5 'Avenir Next','Segoe UI',Arial,sans-serif;
+      background: #f8f9f5;
+      color: var(--ink);
+    }
+    body, h1, h2, p { margin: 0 }
+    body { min-width: 1080px }
+    button, select, a { color: inherit; font: inherit; cursor: pointer }
+    button, select, .shelf-link {
+      background: white;
+      border: 1px solid #cbd9d4;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 13px;
+      min-height: 38px;
+    }
+    a { text-decoration: none }
+    button, .shelf-link, .brand, .rail, .heading, .toolbar, .reader-head, label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    svg { flex: none }
+    button:hover, .shelf-link:hover { background: #eef6f1 }
+    :focus-visible { outline: 3px solid #de9329; outline-offset: 3px }
+    header { background: white; border-bottom: 1px solid var(--line) }
+    .rail, main { width: min(93vw, 1480px); min-width: 1024px; margin: auto }
+    .rail { height: 68px }
+    .brand { font-size: 28px; letter-spacing: -1.25px; font-weight: 750 }
+    .bookname { color: var(--muted); border-left: 1px solid var(--line); margin-left: 10px; padding-left: 20px }
+    .shelf-link { margin-left: auto; color: var(--teal) }
+    .heading, .toolbar { justify-content: space-between }
+    .heading { padding: 24px 0 20px }
+    .source { font-size: 14px; font-weight: 600; color: var(--muted) }
+    .source strong, h1 i { color: var(--teal) }
+    h1 { font: 500 39px/1.2 Georgia,serif; letter-spacing: -1px; margin-top: 4px }
+    #reference { background: #00594d; color: white; text-align: left; padding: 9px 18px; gap: 14px; border: none }
+    #reference:hover { background: var(--teal) }
+    #reference small { display: block; color: #d1eee4; font-weight: 500; font-size: 13px }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) clamp(245px,20vw,296px);
+      gap: clamp(20px,2.4vw,36px);
+      padding-bottom: 24px;
+    }
+    .player { min-width: 0 }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 14px;
+      background: #172b38;
+      box-shadow: 0 1px 4px #172b3815;
+    }
+    .toolbar { padding-top: 14px; color: var(--muted); font-size: 14px }
+    .toolbar button { color: var(--teal) }
+    #play { min-width:80px; justify-content:center; color:white; background:var(--teal); border-color:var(--teal) }
+    #play:hover { background:#00594d }
+    #seek {flex:1; min-width:48px; accent-color:var(--teal);cursor:pointer}
+    #time {font-variant-numeric:tabular-nums;white-space:nowrap}
+    video { cursor:pointer }
+    .player:fullscreen { background:#102734; display:flex; flex-direction:column; justify-content:center; }
+    .player:fullscreen video { max-height:calc(100vh - 70px); box-shadow:none }
+    .player:fullscreen .toolbar { background:#f8f9f5; padding:12px 22px }
+    
+    .toolbar select { color: var(--ink); padding: 6px 9px }
+    h2 { font-weight: 650; font-size: 18px }
+    .steps h2 { margin: 3px 0 15px }
+    .steps nav { display: grid; gap: 6px }
+    .steps button { display: flex; gap: 14px; border: none; padding: 15px 12px; text-align: left; background: transparent; line-height: 1.4; font-size: 15px }
+    .steps button:hover { background: #ecf2ee }
+    .steps button[aria-current] { color: #00594d; background: var(--mint) }
+    .steps time { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 500 }
+    .steps button[aria-current] time { color: var(--teal); font-weight: 700 }
+    .steps p { font-size: 14px; border-top: 1px solid var(--line); margin-top: 21px; padding-top: 16px; color: var(--muted) }
+    .compare { grid-template-columns: minmax(0,1.53fr) minmax(400px,1fr); grid-template-rows: auto 1fr; gap: 20px 26px }
+    .compare .steps { grid-column: 1 }
+    .compare .steps nav { grid-template-columns: repeat(5,1fr) }
+    .compare .steps button { display: block; padding: 8px 10px; font-size: 14px; align-content: start }
+    .compare .steps time { display: block; margin-bottom: 3px }
+    .compare .steps h2, .compare .steps p { display: none }
+    #reader { grid-column: 2; grid-row: 1/3; align-self: start; background: #eaf0ed; border: 1px solid #c4d7d1; border-radius: 14px; overflow: hidden }
+    .reader-head { padding: 9px 13px; background: white }
+    .reader-head h2 { margin-right: auto; font-size: 15px; color: #00594d }
+    .reader-head button { padding: 6px 11px; font-size: 13px; min-height: 34px }
+    .viewport { height: clamp(400px, calc(100vh - 268px), 830px); padding: 10px; overflow: auto }
+    .viewport img { display: block; margin: auto; height: 100%; max-width: 100%; object-fit: contain; cursor: zoom-in; box-shadow: 0 1px 5px #172b3826 }
+    .viewport.zoom img { width: 155%; height: auto; max-width: none; cursor: zoom-out }
+    @media (max-height: 820px) {
+      .rail { height: 56px }
+      .heading { padding: 15px 0 }
+      h1 { font-size: 33px }
+      .viewport { height: clamp(400px, calc(100vh - 228px), 610px) }
+      .toolbar { padding-top: 10px }
+      .layout { padding-bottom: 15px }
+    }
+    @media (min-aspect-ratio: 17/10) {
+      .layout:not(.compare) { grid-template-columns: minmax(0,1fr) clamp(245px,20vw,296px); max-width: calc(177.78vh - 96px); margin: auto }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="rail">
+      <a class="brand" href="/?book=g8#03-Pythagoras-Theorem-and-Trigonometry">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#007965" d="M2 32L13 4H21L10 32ZM16 32L27 4H35L24 32Z"/><path fill="#f5b846" d="M2 14H27L24 22H2Z"/></svg>Hanner
+      </a>
+      <span class="bookname">Mathematics Lab</span>
+      <a class="shelf-link" href="/?book=g8#03-Pythagoras-Theorem-and-Trigonometry">← All books</a>
+    </div>
+  </header>
+  <main>
+    <div class="heading">
+      <div>
+        <p class="source"><strong>§ 3.3.1</strong> &nbsp; Tangent ratio &nbsp; · &nbsp; Example 12</p>
+        <h1>Find the value of angle <i>a</i></h1>
+      </div>
+      <button id="reference" aria-controls="reader" aria-expanded="false">
+        <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#ffdb83" stroke-width="1.65" stroke-linejoin="round">
+          <path d="M3 4Q8 3 12 6Q16 3 21 4V19Q16 18 12 21Q8 18 3 19ZM12 6V21"/>
+        </svg>
+        <span><span id="reference-label">View original page</span><small>PDF 238 · Print 110</small></span>
+      </button>
+    </div>
+    <div class="layout">
+      <section class="player" aria-label="Worked example">
+        <video controls playsinline preload="metadata" src="angle.mp4" poster="poster.jpg" aria-label="Find angle a in a right triangle with a vertical side of 4 and a base of 12">
+          <a href="angle.mp4">Open the film</a>
+        </video>
+        <div class="toolbar">
+          <button id="play">▶ Play</button>
+          <button id="replay">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10A9 9 0 1 1 5 18M3 4V10H9"/></svg>
+            Replay
+          </button>
+          <input id="seek" type="range" aria-label="Position in seconds" min="0" max="28" value="0" step="0.1">
+          <output id="time">0:00 / 0:28</output>
+          <label>Speed
+            <select id="speed">
+              <option value="0.5">0.5×</option>
+              <option value="0.75">0.75×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.25">1.25×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+          <button id="full" aria-label="Enter full screen" title="Full screen"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6V1H6M10 1H15V6M15 10V15H10M6 15H1V10"/></svg></button>
+        </div>
+        <p id="error" role="status" hidden>Could not play the video. <a href="angle.mp4"><u>Open the MP4 file</u></a>.</p>
+      </section>
+      <section class="steps">
+        <h2>In this film</h2>
+        <nav aria-label="Jump to a step">
+          <button data-time="0" aria-current="step"><time datetime="PT0S">0:00</time>Identify the sides</button>
+          <button data-time="6"><time datetime="PT6S">0:06</time>Tangent ratio</button>
+          <button data-time="12"><time datetime="PT12S">0:12</time>Same angle</button>
+          <button data-time="18"><time datetime="PT18S">0:18</time>Inverse tangent</button>
+          <button data-time="23"><time datetime="PT23S">0:23</time>Round to 1 d.p.</button>
+        </nav>
+        <p>Why does shrinking the triangle leave angle <i>a</i> unchanged?</p>
+      </section>
+      <aside id="reader" aria-label="Original workbook page" hidden>
+        <div class="reader-head">
+          <h2>PDF 238 · Print 110</h2>
+          <button id="zoom" aria-pressed="false">Zoom in</button>
+          <button id="close">Close ✕</button>
+        </div>
+        <div class="viewport" tabindex="0" aria-label="Scroll the original page">
+          <img src="original.jpg" alt="Workbook page 110. Example 12 shows a right triangle with sides 4 and 12, followed by its worked solution.">
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const $ = selector => document.querySelector(selector)
+    const film = $('video')
+    const steps = [...document.querySelectorAll('[data-time]')]
+    const speed = $('#speed')
+    // Keep playback controls away from the explanation along the bottom of the film.
+    film.controls = false
+    const play = $('#play'), seek = $('#seek')
+    const stamp = seconds => '0:' + String(Math.floor(seconds)).padStart(2,'0')
+    play.onclick = film.onclick = () => film.paused ? playAt(film.ended ? 0 : film.currentTime) : film.pause()
+    film.onplay = () => { play.textContent = 'Ⅱ Pause' }
+    film.onpause = () => { play.textContent = '▶ Play' }
+    seek.oninput = () => {film.currentTime = +seek.value}
+    $('#full').hidden = !document.fullscreenEnabled
+    $('#full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('.player').requestFullscreen()
+    document.onfullscreenchange = () => $('#full').setAttribute('aria-label',document.fullscreenElement?'Exit full screen':'Enter full screen')
+    function markStep() {
+      seek.value = film.currentTime
+      $('#time').textContent = stamp(film.currentTime) + ' / 0:28'
+      const active = steps.filter(step => +step.dataset.time <= film.currentTime).pop()
+      for (const step of steps) {
+        if (step === active) step.setAttribute('aria-current','step')
+        else step.removeAttribute('aria-current')
+      }
+    }
+    function playAt(seconds) {
+      film.currentTime = seconds
+      markStep()
+      film.play().catch(error => {
+        if (error.name !== 'AbortError') $('#error').hidden = false
+      })
+    }
+    for (const step of steps) step.onclick = () => playAt(+step.dataset.time)
+    film.ontimeupdate = film.onseeking = markStep
+    film.onplaying = () => { $('#error').hidden = true }
+    $('#replay').onclick = () => playAt(0)
+    speed.onchange = () => { film.playbackRate = +speed.value }
+    film.onratechange = () => { speed.value = String(film.playbackRate) }
+
+    const panel = $('#reader')
+    const viewport = $('.viewport')
+    const zoom = $('#zoom')
+    const reference = $('#reference')
+    function setZoom(on) {
+      viewport.classList.toggle('zoom',on)
+      zoom.textContent = on ? 'Fit page' : 'Zoom in'
+      zoom.setAttribute('aria-pressed',String(on))
+      // Centre the enlargement near the original question and its triangle.
+      viewport.scrollTo(on ? (viewport.scrollWidth - viewport.clientWidth) * 0.68 : 0,
+        on ? Math.max(0, viewport.scrollHeight * 0.35 - viewport.clientHeight * 0.35) : 0)
+    }
+    function compare(on) {
+      panel.hidden = !on
+      $('.layout').classList.toggle('compare',on)
+      reference.setAttribute('aria-expanded',String(on))
+      $('#reference-label').textContent = on ? 'Hide original page' : 'View original page'
+      setZoom(false)
+      const target = on ? $('#close') : reference
+      target.focus({preventScroll:true})
+    }
+    zoom.onclick = $('.viewport img').onclick = () => setZoom(!viewport.classList.contains('zoom'))
+    reference.onclick = () => compare(panel.hidden)
+    $('#close').onclick = () => compare(false)
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !panel.hidden && !document.fullscreenElement) compare(false)
+    })
+  </script>
+</body>
+</html>

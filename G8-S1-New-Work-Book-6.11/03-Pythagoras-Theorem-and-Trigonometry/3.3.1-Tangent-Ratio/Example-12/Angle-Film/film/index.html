@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920,height=1080">
+  <title>Finding an angle with tangent · Example 12</title>
+  <script src="./node_modules/gsap/dist/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin:0 }
+    html, body, #main { width:1920px; height:1080px; overflow:hidden; background:#102734 }
+    .scene-content { width:100%; height:100%; padding:0; display:flex; flex-direction:column; gap:0 }
+    svg { width:100%; height:100%; font:500 40px 'Avenir Next',sans-serif; fill:#faf6e9 }
+    .serif { font: 70px Georgia,serif }
+    .heading { font: 80px Georgia,serif; letter-spacing:-2px }
+    .label { font:700 26px 'Avenir Next',sans-serif; letter-spacing:4px }
+    .hint { font-size:35px }
+    .small { font-size:30px }
+    .muted { fill:#abc3cb }
+    .mint { fill:#67e4bc }
+    .gold { fill:#ffbf61 }
+    .edge { stroke-linecap:round; stroke-linejoin:round; fill:none }
+    .side { font: 65px Georgia,serif; text-anchor:middle }
+    .working { text-anchor:middle }
+  </style>
+</head>
+<body>
+<div id="main" data-composition-id="main" data-start="0" data-duration="28" data-width="1920" data-height="1080">
+<div id="board" class="scene-content">
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" aria-label="Finding angle a in a right triangle with opposite side 4 and adjacent side 12">
+ <defs>
+  <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse" x="64" y="52">
+   <path d="M0 72V0H72" fill="none" stroke="#1c3a47" stroke-width="2"/>
+  </pattern>
+  <radialGradient id="fade"><stop offset="0.66" stop-color="#faf6e9"/><stop offset="1" stop-color="#faf6e9" stop-opacity="0"/></radialGradient>
+  <mask id="space"><ellipse cx="604" cy="570" rx="685" ry="420" fill="url(#fade)"/></mask>
+ </defs>
+ <rect width="1200" height="1080" fill="url(#grid)" mask="url(#space)"/>
+ <path d="M96 162H1824 M96 916H1824 M1176 220V860" fill="none" stroke="#abc3cb" stroke-opacity=".34" stroke-width="2"/>
+ <g id="top">
+  <text class="label mint" x="100" y="104">TRIGONOMETRY  /  3.3.1</text>
+  <text class="label" text-anchor="end" x="1824" y="104">EXAMPLE  12</text>
+ </g>
+ <g id="title"><text class="heading" x="100" y="284">Find angle <tspan font-style="italic">a</tspan>.</text></g>
+ <g class="edge" id="outline" stroke="#faf6e9" stroke-width="6">
+  <path id="hyp" d="M1072 700L208 412" pathLength="1" stroke-dasharray="1"/>
+  <path id="perp" d="M208 412V700" pathLength="1" stroke-dasharray="1"/>
+  <path id="base" d="M208 700H1072" pathLength="1" stroke-dasharray="1"/>
+ </g>
+ <path id="wash" d="M208 412L1072 700H208Z" fill="#67e4bc" opacity=".07"/>
+ <g id="square"><path d="M208 660H248V700" stroke="#faf6e9" stroke-width="5" fill="none"/></g>
+ <g class="edge" stroke-width="10">
+  <path id="opp" d="M208 700V412" pathLength="1" stroke-dasharray="1" stroke="#67e4bc"/>
+  <path id="adj" d="M1072 700H208" pathLength="1" stroke-dasharray="1" stroke="#ffbf61"/>
+ </g>
+ <g id="biglabels">
+  <text id="four" x="145" y="578" class="side mint">4</text>
+  <text id="twelve" x="640" y="786" class="side gold">12</text>
+  <g id="oppWord">
+    <text class="label mint" x="268" y="397">OPPOSITE</text>
+    <path class="edge" d="M249 390H208V400" stroke="#67e4bc" stroke-width="3"/>
+  </g>
+  <text id="adjWord" x="640" y="841" text-anchor="middle" class="label gold">ADJACENT</text>
+ </g>
+ <g id="scaleDrawing">
+   <path d="M208 412L1072 700H208Z" fill="#67e4bc" fill-opacity=".14"/>
+   <path d="M208 412L1072 700" stroke="#faf6e9" stroke-width="7" vector-effect="non-scaling-stroke"/>
+   <path d="M208 412V700" stroke="#67e4bc" stroke-width="10" vector-effect="non-scaling-stroke"/>
+   <path d="M208 700H1072" stroke="#ffbf61" stroke-width="10" vector-effect="non-scaling-stroke"/>
+   <path d="M208 650H258V700" stroke="#faf6e9" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/>
+ </g>
+ <g id="smalllabels">
+   <text x="803" y="683" class="side mint">1</text><text x="964" y="783" class="side gold">3</text>
+ </g>
+ <g id="angle">
+   <path d="M1072 700H898A174 174 0 0 1 906.927 644.976Z" fill="#faf6e9" fill-opacity=".15"/>
+   <path d="M898 700A174 174 0 0 1 906.927 644.976" stroke="#faf6e9" stroke-width="5" fill="none"/>
+   <text x="928" y="689" style="font:italic 40px Georgia,serif">a</text>
+   <circle cx="1072" cy="700" r="9"/>
+ </g>
+ <g class="working">
+  <g id="ask">
+    <text x="1500" y="386" class="label muted">START AT THE ANGLE</text>
+    <text x="1500" y="512" class="serif">Which side</text>
+    <text x="1500" y="605" class="serif">is opposite <tspan font-style="italic">a</tspan>?</text>
+    <g id="pair">
+     <text x="1500" y="735" class="mint">4 is opposite.</text>
+     <text x="1500" y="801" class="gold">12 is adjacent.</text>
+    </g>
+  </g>
+  <g id="ratio">
+    <text x="1500" y="312" class="label muted">TANGENT RATIO</text>
+    <g id="words"><text x="1345" y="472" class="serif">tan <tspan font-style="italic">a</tspan> =</text>
+    <text x="1640" y="412" class="mint">opposite</text><path d="M1502 448H1778" stroke="#faf6e9" stroke-width="4"/>
+    <text x="1640" y="509" class="gold">adjacent</text></g>
+    <g id="numbers" class="serif">
+      <text x="1345" y="702">tan <tspan font-style="italic">a</tspan> =</text>
+      <path d="M1490 678H1598" stroke="#faf6e9" stroke-width="4"/>
+      <text id="num4" x="1544" y="651" class="mint">4</text><text id="num12" x="1544" y="755" class="gold">12</text>
+    </g>
+    <g id="reduced" class="serif">
+      <text x="1655" y="702">=</text>
+      <path d="M1714 678H1798" stroke="#faf6e9" stroke-width="4"/>
+      <text x="1756" y="651" class="mint">1</text><text x="1756" y="755" class="gold">3</text>
+    </g>
+  </g>
+  <g id="answer">
+    <text x="1500" y="287" class="label mint">INVERSE TANGENT</text>
+    <text x="1500" y="409" class="serif"><tspan font-style="italic">a</tspan> = tan⁻¹(1/3)</text>
+    <g id="degrees">
+     <text x="1500" y="519" class="small muted">Calculator in degree mode</text>
+     <text x="1500" y="609" style="font:58px Georgia,serif">18.4<tspan id="hundredth">3</tspan>4948…°</text>
+    </g>
+    <g id="rounded">
+     <text x="1500" y="776" class="mint" style="font:94px Georgia,serif"><tspan font-style="italic">a</tspan> ≈ 18.4°</text>
+     <path id="underline" d="M1351 812Q1510 799 1665 810" class="edge" stroke="#67e4bc" stroke-width="6" pathLength="1" stroke-dasharray="1"/>
+    </g>
+  </g>
+ </g>
+ <g class="hint" transform="translate(100 1003)">
+  <text id="hint0">Find the two sides that meet at the right angle.</text>
+  <text id="hint1">Compare the side across from <tspan font-style="italic">a</tspan> with the side beside it.</text>
+  <text id="hint2">Divide both lengths by 4. The triangle shrinks, but the angle stays the same.</text>
+  <text id="hint3">Inverse tangent turns the ratio back into an angle.</text>
+  <text id="hint4">The hundredths digit is 3, so round down to one decimal place.</text>
+ </g>
+</svg>
+</div>
+</div>
+<script>
+  const tl = gsap.timeline({paused:true});
+  const show = (target, time, seconds=.5, from={}, ease='sine.out') =>
+    tl.fromTo(target,{opacity:0,...from},{opacity:1,...Object.fromEntries(Object.keys(from).map(k=>[k,k==='scale'?1:0])),duration:seconds,ease},time);
+  const hide = (target,time) => tl.to(target,{opacity:0,duration:.28,ease:'sine.in'},time);
+  const draw = (target,time,seconds) => tl.fromTo(target,{strokeDashoffset:1},{strokeDashoffset:0,duration:seconds,ease:'power1.inOut'},time);
+  show('#top',.1,.55,{y:-16},'power1.out');
+  show('#title',.15,.65,{x:-40},'power3.out');
+  draw('#base',.3,.75);
+  draw('#perp',.65,.55);
+  draw('#hyp',.9,.82);
+  show('#hint0',.55,.45,{y:16});
+  show('#square',1.08,.32);
+  tl.fromTo('#wash',{opacity:0},{opacity:.07,duration:.8},1.1);
+  show('#angle',1.37,.48);
+  show('#four',1.43,.42,{x:-14});
+  show('#twelve',1.66,.4,{y:16},'circ.out');
+  show('#ask',1.9,.58,{x:27},'power2.out');
+  draw('#opp',3,.58);
+  show('#oppWord',3.34,.42,{y:-12});
+  draw('#adj',3.93,.86);
+  show('#adjWord',4.38,.4,{y:14});
+  show('#pair',4.72,.45,{y:10});
+  hide('#ask, #hint0',5.72);
+  show('#hint1',6,.45,{y:16});
+  show('#ratio',6,.55,{x:22},'power2.out');
+  show('#words',6.45,.82,{y:26},'power3.out');
+  show('#numbers',7.58,.44);
+  show('#num4',8.14,1.22,{x:-1399,y:-73},'power2.inOut');
+  show('#num12',9.65,1.18,{x:-904,y:31},'power2.inOut');
+  hide('#hint1',11.72);
+  show('#hint2',12,.48,{y:15});
+  show('#scaleDrawing',12.2,.3);
+  tl.to('#biglabels,#opp,#adj,#square',{opacity:.22,duration:.44},12.4);
+  tl.to('#outline',{opacity:.26,duration:.55},12.4);
+  tl.to('#scaleDrawing',{scale:.25,svgOrigin:'1072 700',duration:1.92,ease:'power2.inOut'},12.6);
+  show('#smalllabels',14.48,.55,{y:8});
+  show('#reduced',15.16,.58,{x:-16},'back.out(1.1)');
+  tl.to('#angle',{opacity:.48,duration:.44,yoyo:true,repeat:1},16.15);
+  hide('#ratio, #hint2',17.72);
+  show('#hint3',18,.52,{y:14});
+  show('#answer',18,.67,{x:26},'power2.out');
+  hide('#smalllabels',18.72);
+  tl.to('#scaleDrawing',{scale:1,svgOrigin:'1072 700',duration:1.5,ease:'power1.inOut'},19);
+  tl.to('#biglabels,#opp,#adj,#square,#outline',{opacity:1,duration:.62},20.2);
+  hide('#scaleDrawing',20.55);
+  show('#degrees',20.88,.7,{y:24},'circ.out');
+  hide('#hint3',22.72);
+  show('#hint4',23,.48,{y:13});
+  tl.to('#hundredth',{fill:'#ffbf61',duration:.4},23);
+  show('#rounded',23.58,.65,{y:30},'back.out(1.25)');
+  draw('#underline',24.54,.65);
+  tl.to('#wash',{opacity:.19,duration:1.35,yoyo:true,repeat:1,ease:'sine.inOut'},25.3);
+  window.__timelines = window.__timelines || {};
+  window.__timelines.main=tl;
+</script>
+
+</body></html>

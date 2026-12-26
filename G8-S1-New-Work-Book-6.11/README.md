@@ -1,10 +1,12 @@
 # G8 S1 New Work Book 6.11
 
-**Skills used** · `pdf`, `frontend-skill` and `playwright`. The 3D activity uses Three.js.
+**Skills used** · `hyperframes`, `hyperframes-cli`, `frontend-skill`, `pdf` and `playwright`. See [which skill fits each task](../README.md#recommended-skills-used-in-this-collection).
 
 [Complete workbook · 278 pages](reference/G8-S1-New-Work-Book-6.11.pdf) · [Collection and maintenance guide](../README.md)
 
-Six interactive activities for a desktop browser. Move a point, try a prediction, or take a proof apart. Each activity has a quick check with a hint and an explanation.
+**[Watch Example 12](http://127.0.0.1:4173/books/g8/activity/tangent-example-12/)** · [Download MP4](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/raw/refs/heads/main/G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/Example-12/Angle-Film/angle.mp4). This independent film shows why shrinking a triangle preserves the tangent ratio.
+
+The standalone desktop lab contains six interactive activities. Move a point, try a prediction, or take a proof apart. Each activity has a quick check with a hint and an explanation.
 
 **[Download the standalone lab](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/raw/refs/heads/main/G8-S1-New-Work-Book-6.11/index.html)** and open the saved `index.html` in a desktop browser. If GitHub shows the source, use **Download raw file**. The lab runs offline. It needs no account or installation.
 
@@ -22,10 +24,11 @@ The references below point to selected activities in *G8 S1 New Work Book 6.11*.
 | [2 · §2.3, Example 16](02-Indices-and-Standard-Form/Negative-Indices/) | 169–170 | 170–171 | Cancel factors in 6³ ÷ 6⁵. Change the indices and predict where factors remain. |
 | [3 · §3.1, Steps 1–4](03-Pythagoras-Theorem-and-Trigonometry/Pythagoras/) | 222–223 | 94–95 | Move five pieces into the square on the hypotenuse. Compare the areas before and after the move. |
 | [3 · Review item 5](03-Pythagoras-Theorem-and-Trigonometry/Elevation/) | 13–14 | 13–14 | Rotate the house and tower, then use the side view to identify equal alternate interior angles. |
+| [3 · §3.3.1, Example 12](03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/Example-12/Angle-Film/) | 238 | 110 | Jump to 0:12 to see why scaling the legs from 4 and 12 to 1 and 3 preserves the angle. |
 | [4 · Review items 1, 2 and 6](04-Coordinate-Geometry/Straight-Lines/) | 17–18, 21 | 17–18, 21 | Change the gradient and intercept. Find where y = x + 5 and y = 0.5x + 15 agree. |
 | [6 · §6.2.2, angle sum activity](06-Triangles-Polygons-and-Congruence/Angle-Sum/) | 25–26 | 26–27 | Drag the vertices of ABC and join the three corners into one straight angle. |
 
-The adjustable values, tower model units, challenges and feedback are original teaching aids. The sample covers these six topics only. Changing the scale of the area model preserves the relative lengths within each example.
+The adjustable values, tower model units, challenges and feedback are original teaching aids. The film is distributed separately from the offline lab. Changing the scale of the area model preserves the relative lengths within each example.
 
 **Reset** restores the current activity. A correct quick check marks that activity complete on this browser when local storage is available. No results leave the device.
 

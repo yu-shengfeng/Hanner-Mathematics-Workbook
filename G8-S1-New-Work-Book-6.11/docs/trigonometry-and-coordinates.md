@@ -29,7 +29,7 @@ PDF pages 222–264 correspond to printed pages 94–136. Subtract 128 to find t
 | 227–229 | Exercise 3A · Finding lengths and testing for right angles | [Exercise-3A](../03-Pythagoras-Theorem-and-Trigonometry/Exercise-3A/) | Reserved |
 | 230–233 | 3.2 · Applications of Pythagoras’ theorem and Exercise 3B | [3.2-Applications-of-Pythagoras-Theorem](../03-Pythagoras-Theorem-and-Trigonometry/3.2-Applications-of-Pythagoras-Theorem/) | Reserved |
 | 234 | 3.3 · Trigonometric ratios and labelling sides relative to an angle | [3.3-Trigonometric-Ratios](../03-Pythagoras-Theorem-and-Trigonometry/3.3-Trigonometric-Ratios/) | Reserved |
-| 235–240 | 3.3.1 · Tangent ratio and Exercise 3C | [3.3.1-Tangent-Ratio](../03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/) | Reserved |
+| 235–240 | 3.3.1 · Tangent ratio and Exercise 3C | [3.3.1-Tangent-Ratio](../03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/) | Film · Example 12, PDF 238 |
 | 240–243 | 3.3.2 · Sine ratio and Exercise 3D | [3.3.2-Sine-Ratio](../03-Pythagoras-Theorem-and-Trigonometry/3.3.2-Sine-Ratio/) | Reserved |
 | 243–247 | 3.3.3 · Cosine ratio, Exercise 3E and comparing all three methods | [3.3.3-Cosine-Ratio](../03-Pythagoras-Theorem-and-Trigonometry/3.3.3-Cosine-Ratio/) | Reserved |
 | 247–253 | 3.4 · Using trigonometric ratios to find unknown sides and Exercise 3F | [3.4-Unknown-Sides-Using-Trigonometry](../03-Pythagoras-Theorem-and-Trigonometry/3.4-Unknown-Sides-Using-Trigonometry/) | Reserved |

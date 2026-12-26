@@ -6,7 +6,7 @@
 
 > The student thinks a bigger triangle always gives a bigger tangent. Look at the three triangles on page 107 of the G8 workbook. What would help her see why the ratio stays the same?
 
-Give whatever details you know. The assistant checks the book and edition, matches the printed page to its PDF position and looks for earlier work. The six G8 activities are samples. A reserved topic is space for future work.
+Give whatever details you know. The assistant checks the book and edition, matches the printed page to its PDF position and looks for earlier work. The G8 workbook contains six interactive samples and a short film. A reserved topic is space for future work.
 
 > Try a small local preview. Let her resize the 60° triangle while watching opposite ÷ adjacent. Start with the measurements in the book.
 

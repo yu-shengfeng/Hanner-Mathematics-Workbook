@@ -1,6 +1,20 @@
 # Hanner Mathematics Lab
 
-**Skills used** · `pdf` for source pages and pagination, `frontend-skill` for the desktop layout, and `playwright` for browser checks. The 3D scene uses Three.js. The other activities use SVG and JavaScript. The standalone file needs no plugins.
+## Recommended skills used in this collection
+
+Choose by what the student needs to see. These are the authoring and testing skills used on the examples. Students can open the finished work without installing them.
+
+| Skill | When it helps | Example in this repository |
+| --- | --- | --- |
+| `hyperframes` | Show a calculation unfolding over time. Keep the important quantity in view as a shape changes. | [Example 12 animation source](G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/Example-12/Angle-Film/film/). A triangle shrinks about a fixed angle while 4/12 becomes 1/3. |
+| `hyperframes-cli` | Check layout and contrast, preview the timeline and render an MP4. | [28-second film](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/raw/refs/heads/main/G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/Example-12/Angle-Film/angle.mp4) at 1920 × 1080, 30 fps. |
+| `frontend-skill` | Give students control over a diagram or let them compare it with the printed example. | [Straight Lines](G8-S1-New-Work-Book-6.11/04-Coordinate-Geometry/Straight-Lines/) with adjustable slope and intercept. |
+| `pdf` | Match the question and diagram to the correct edition, PDF position and printed page. | [Original page for Example 12](G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/Example-12/Angle-Film/original.jpg), PDF 238, printed page 110. |
+| `playwright` | Verify the actual desktop experience, including controls, navigation and source-page zoom. | [Example 12 player](G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/Example-12/Angle-Film/) with five jump points, playback speed and a page viewer. |
+
+**Which approach should I use?** Try HyperFrames for a short worked solution. Use an interactive page when a learner needs to test a prediction. For spatial ideas, [the tower activity](G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/Elevation/) uses the Three.js library. The other interactive examples use SVG and JavaScript. These are implementation choices. Each new activity can use its own tools and layout.
+
+**[Play Example 12 on the local shelf](http://127.0.0.1:4173/books/g8/activity/tangent-example-12/)** · [Download MP4](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/raw/refs/heads/main/G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/Example-12/Angle-Film/angle.mp4) · [Edit or rebuild the film](G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/Example-12/Angle-Film/README.md)
 
 **For agents arriving from another session** · Read [AGENTS.md](AGENTS.md) first. [Archive finished work](ARCHIVING.md#2-choose-the-destination), [retrieve an editable copy](ARCHIVING.md#retrieve-an-editable-copy-in-a-later-chat) or [return an approved revision](ARCHIVING.md#return-a-revision). The [parent guide](PARENT-GUIDE.md) has example requests.
 
@@ -8,7 +22,7 @@
 
 Describe the question, chapter or difficulty directly to the agent. You can start in another project, continue an earlier chat or open a new one. If the agent needs the location, share [this repository](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook). The [parent guide](PARENT-GUIDE.md) gives examples.
 
-> In the G8 workbook, find the two samples in Chapter 3. Show me the tower, then suggest a second way to explain the angles. Leave the existing one intact.
+> In the G8 workbook, find the samples in Chapter 3. Show me the tower, then suggest a second way to explain the angles. Leave the existing one intact.
 
 The agent looks up the source and existing work, then returns the relevant link or preview. The shelf is optional. A new conversation can pick up whatever is present in the checkout. A GitHub-only agent can see published versions. Private chat decisions stay in the original conversation unless shared again.
 
@@ -31,13 +45,13 @@ Double-click [Open-Library.command](Open-Library.command) on a Mac or run `npm s
 
 **Try the two different approaches in [Chapter 3](http://127.0.0.1:4173/?book=g8#03-Pythagoras-Theorem-and-Trigonometry).** Rearrange the five pieces in Pythagoras’ theorem, then rotate the tower in Angles of elevation and depression. Use **View original page** to compare each step with the workbook.
 
-For a self-contained copy of just the samples, **[download the offline lab](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/raw/refs/heads/main/G8-S1-New-Work-Book-6.11/index.html)** and open the saved file. The full searchable shelf runs locally. GitHub hosts the repository.
+For a self-contained copy of the six interactive activities, **[download the offline lab](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/raw/refs/heads/main/G8-S1-New-Work-Book-6.11/index.html)** and open the saved file. The full searchable shelf runs locally. GitHub hosts the repository.
 
 ## Books
 
 | Book | Complete source | Interactive coverage |
 | --- | --- | --- |
-| [G8 S1 New Work Book 6.11](G8-S1-New-Work-Book-6.11/) | [278-page PDF](G8-S1-New-Work-Book-6.11/reference/G8-S1-New-Work-Book-6.11.pdf) | Six samples across five chapters. [Open the topic maps](G8-S1-New-Work-Book-6.11/README.md#topic-maps). |
+| [G8 S1 New Work Book 6.11](G8-S1-New-Work-Book-6.11/) | [278-page PDF](G8-S1-New-Work-Book-6.11/reference/G8-S1-New-Work-Book-6.11.pdf) | Six interactive activities and one separate film across five chapters. [Open the topic maps](G8-S1-New-Work-Book-6.11/README.md#topic-maps). |
 | [Cambridge IGCSE Mathematics · Core and Extended, second edition](Cambridge-IGCSE-Mathematics-Core-and-Extended-Second-Edition/) | [714-page PDF](Cambridge-IGCSE-Mathematics-Core-and-Extended-Second-Edition/reference/Cambridge-IGCSE-Mathematics-Core-and-Extended-Second-Edition.pdf) | Six units and 24 chapter folders. All reserved. |
 
 To keep both complete books locally, download the repository ZIP and extract it. The standalone lab includes the original pages for its six activities. The complete books live separately in their own folders.
@@ -134,9 +148,9 @@ For example, two people could try different explanations of one problem in [§3.
 
 See [AGENTS.md](AGENTS.md) for working in parallel. A parent can request a new approach without replacing an approved one. Keep the optional parent notes, learner data and review comments out of the public repository.
 
-### The six samples
+### The six interactive samples and the film
 
-Each sample has its own `activity.json`, source and self-contained HTML. Open [the proof](http://127.0.0.1:4173/books/g8/activity/pythagoras/) or [the tower](http://127.0.0.1:4173/books/g8/activity/elevation/) independently. The optional combined offline download is an export of these examples. Other activities can use completely different designs and tools.
+The [HyperFrames film](G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/Example-12/Angle-Film/) is an independent project with its own player, editable source, MP4 and original page. The six interactive samples each have an `activity.json`, source and self-contained HTML. Open [the proof](http://127.0.0.1:4173/books/g8/activity/pythagoras/) or [the tower](http://127.0.0.1:4173/books/g8/activity/elevation/) independently. The optional combined offline download is an export of these examples. Other activities can use completely different designs and tools.
 
 The workbook’s [book.json](G8-S1-New-Work-Book-6.11/book.json) uses `topicMaps` to reuse the tables in [docs](G8-S1-New-Work-Book-6.11/docs/) for 88 searchable references, including unbuilt topics. Only the six sample projects use the optional `lab` metadata and [sample build instructions](G8-S1-New-Work-Book-6.11/README.md#extend-the-offline-lab).
 
