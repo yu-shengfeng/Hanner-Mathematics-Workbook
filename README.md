@@ -12,7 +12,18 @@ Choose by what the student needs to see. These are the authoring and testing ski
 | `pdf` | Match the question and diagram to the correct edition, PDF position and printed page. | [Original page for Example 12](G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/Example-12/Angle-Film/original.jpg), PDF 238, printed page 110. |
 | `playwright` | Verify the actual desktop experience, including controls, navigation and source-page zoom. | [Example 12 player](G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/Example-12/Angle-Film/) with five jump points, playback speed and a page viewer. |
 
-**Which approach should I use?** Try HyperFrames for a short worked solution. Use an interactive page when a learner needs to test a prediction. For spatial ideas, [the tower activity](G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/Elevation/) uses the Three.js library. The other interactive examples use SVG and JavaScript. These are implementation choices. Each new activity can use its own tools and layout.
+## Libraries and tools behind the samples
+
+Use a rotatable model for a spatial question, a draggable diagram to test a prediction or a short film to show a calculation step by step. These examples work without installing any packages on the student's computer.
+
+| Library or tool | Version | Where it runs | Example and source |
+| --- | --- | --- | --- |
+| **Three.js** (`three`) | `0.181.2` | In the browser, bundled into the offline lab | [Elevation and depression](G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/Elevation/lesson.js) lets students rotate the house and tower. It uses WebGL with an SVG fallback. |
+| **GSAP** (`gsap`) | `3.15.0` | In the editable film only | The [Example 12 timeline](G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/Example-12/Angle-Film/film/index.html) synchronises the shrinking triangle with the change from 4/12 to 1/3. |
+| **HyperFrames CLI** (`hyperframes`) | `0.10.17` | During film production | The [film scripts](G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/Example-12/Angle-Film/film/package.json) preview, check and render Example 12 as an MP4. |
+| **esbuild** | `0.27.4` | During the offline build | The [workbook build script](G8-S1-New-Work-Book-6.11/build.mjs) bundles JavaScript for each interactive page and the combined six-activity lab. |
+
+The other five interactive activities use browser features such as JavaScript and SVG. See the [workbook activity list](G8-S1-New-Work-Book-6.11/README.md#workbook-connections) for all seven examples. New activities can choose their own libraries and layout.
 
 **[Play Example 12 on the local shelf](http://127.0.0.1:4173/books/g8/activity/tangent-example-12/)** · [Download MP4](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/raw/refs/heads/main/G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/Example-12/Angle-Film/angle.mp4) · [Edit or rebuild the film](G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/Example-12/Angle-Film/README.md)
 

@@ -2,6 +2,8 @@
 
 **Skills used** · `hyperframes`, `hyperframes-cli`, `frontend-skill`, `pdf` and `playwright`. See [which skill fits each task](../README.md#recommended-skills-used-in-this-collection).
 
+**[Libraries and tools](../README.md#libraries-and-tools-behind-the-samples)** · Three.js for the tower, GSAP and HyperFrames CLI for the Example 12 film, and esbuild for the offline lab.
+
 [Complete workbook · 278 pages](reference/G8-S1-New-Work-Book-6.11.pdf) · [Collection and maintenance guide](../README.md)
 
 **[Watch Example 12](http://127.0.0.1:4173/books/g8/activity/tangent-example-12/)** · [Download MP4](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/raw/refs/heads/main/G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/Example-12/Angle-Film/angle.mp4). This independent film shows why shrinking a triangle preserves the tangent ratio.

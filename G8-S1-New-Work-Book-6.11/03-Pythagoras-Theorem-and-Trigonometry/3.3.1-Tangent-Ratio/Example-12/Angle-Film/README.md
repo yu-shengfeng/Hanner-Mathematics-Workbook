@@ -16,7 +16,7 @@ Open the local `index.html` with its neighbouring files or use the shelf link. T
 
 ## Edit the animation
 
-The editable project is in [film](film/). Its single drawing uses a 1920 × 1080 coordinate system with 72 pixels per unit. Both triangles share the vertex (1072, 700). Their legs measure 864 × 288 and 216 × 72 pixels. The source uses the timeline library supplied by the HyperFrames template. The player only needs the rendered MP4, poster and source image.
+The editable project is in [film](film/). Its single drawing uses a 1920 × 1080 coordinate system with 72 pixels per unit. Both triangles share the vertex (1072, 700). Their legs measure 864 × 288 and 216 × 72 pixels. The [animation source](film/index.html) uses GSAP for the timeline. The [film scripts](film/package.json) pin the HyperFrames CLI version for preview, checks and rendering. The player only needs the rendered MP4, poster and source image.
 
 Use Node.js 22 or later and FFmpeg. From this folder run the following commands. The first build needs npm registry access.
 
