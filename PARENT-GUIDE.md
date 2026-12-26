@@ -26,7 +26,13 @@ Say “local only” to leave the changes on this computer, “make a local Git 
 
 If the agent needs help finding the project, share [Hanner Mathematics Workbook](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook). An agent with access to your working copy can check local changes, existing activities and saved versions without the previous conversation. An agent with only the public link can see published work. Mention any decision that was made only in chat.
 
-> Find the latest tangent activity. Leave it intact and suggest one follow-up for Exercise 3C.
+> Find the page with the blue line. Take a copy into this project and make the intersection easier to spot. Show me the result here. Leave the archived version alone.
+
+When you are happy with the change, say what you want to keep.
+
+> Archive this improvement in the same entry. Make a local commit and keep the previous version recoverable.
+
+Or ask for a second approach alongside the first. You can simply point to the finished files and describe the question as you remember it. The agent checks the source and chooses the folder. Mention your preferred destination if the agent does not already know it.
 
 To go back, ask for a preview of an earlier version. A published change can be undone with a new commit that preserves the history.
 

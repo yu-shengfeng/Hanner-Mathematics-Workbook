@@ -75,8 +75,12 @@ async function discover(
           order,
           kind = 'direct',
           source,
+          question,
           note,
           provenance,
+          lab,
+          strings,
+          exercise,
         } = await readJson(path.join(base, child.name))
         if (
           !title ||
@@ -85,9 +89,11 @@ async function discover(
           !entry
         )
           throw Error('Missing title or entry')
-        for (const text of [source, note, provenance]) {
+        for (const text of [source, question, note, provenance]) {
           if (text !== undefined && (typeof text !== 'string' || !text.trim()))
-            throw Error('Expected a nonempty source, note or provenance string')
+            throw Error(
+              'Expected a nonempty source, question, note or provenance string',
+            )
         }
         if (collection) {
           const expected = chapter === 'Inbox' ? 'unclassified' : 'original'
@@ -115,14 +121,33 @@ async function discover(
           }
         }
         const a = {
+          id,
           folder,
           title,
           pdf: collection ? undefined : String(pdf),
           order,
           kind,
           source,
+          question,
           note,
           provenance,
+          // Index only descriptive fields. Keep quiz content out of the shelf API.
+          descriptions: [
+            exercise,
+            strings,
+            lab?.goal,
+            lab?.activity,
+            lab?.label,
+            lab?.ref,
+            lab?.exercise,
+            lab?.strings,
+            lab?.note,
+            ...(Array.isArray(lab?.pages)
+              ? lab.pages.map((p) => (Array.isArray(p) ? p[2] : p?.heading))
+              : []),
+          ]
+            .flat()
+            .filter((s) => typeof s === 'string'),
         }
         if (/^https?:\/\//.test(entry)) a.url = new URL(entry).href
         else {

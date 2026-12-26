@@ -253,3 +253,30 @@ test('a fresh agent can locate a topic, both chapter 2s and existing activities 
     ),
   )
 })
+
+test('the same question can have several approaches without matching a different number', async () => {
+  const { searchBook } = await import('./search.mjs')
+  const items = ['Example 6(a)', 'Example 6(a)', 'Example 16(a)'].map(
+    (question, index) => ({
+      question,
+      title: 'View ' + index,
+      source: 'Section 1.1.2',
+      folder: '01-Expansion/Project-' + index,
+      pdf: '97',
+    }),
+  )
+  const book = {
+    chapters: [
+      {
+        title: 'Expansion',
+        folder: '01-Expansion',
+        page: 92,
+        topics: [],
+        activities: items,
+      },
+    ],
+  }
+  const [result] = searchBook(book, { chapter: 1, question: '6(a)', page: 97 })
+  assert.deepEqual(result.activities, items.slice(0, 2))
+  assert.deepEqual(searchBook(book, { question: '6(a)', page: 98 }), [])
+})

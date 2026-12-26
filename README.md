@@ -2,7 +2,7 @@
 
 **Skills used** · `pdf` for source pages and pagination, `frontend-skill` for the desktop layout, and `playwright` for browser checks. The 3D scene uses Three.js. The other activities use SVG and JavaScript. The standalone file needs no plugins.
 
-**Already have a finished activity?** Give its creator or agent the [archive instructions](ARCHIVING.md) and [agent guide](AGENTS.md). Work made outside this repository can keep its original layout, tools and files. The [parent guide](PARENT-GUIDE.md#bring-in-finished-work) includes a request to copy.
+**For agents arriving from another session** · Read [AGENTS.md](AGENTS.md) first. [Archive finished work](ARCHIVING.md#2-choose-the-destination), [retrieve an editable copy](ARCHIVING.md#retrieve-an-editable-copy-in-a-later-chat) or [return an approved revision](ARCHIVING.md#return-a-revision). The [parent guide](PARENT-GUIDE.md) has example requests.
 
 ## Ask in any conversation
 
@@ -11,6 +11,16 @@ Describe the question, chapter or difficulty directly to the agent. You can star
 > In the G8 workbook, find the two samples in Chapter 3. Show me the tower, then suggest a second way to explain the angles. Leave the existing one intact.
 
 The agent looks up the source and existing work, then returns the relevant link or preview. The shelf is optional. A new conversation can pick up whatever is present in the checkout. A GitHub-only agent can see published versions. Private chat decisions stay in the original conversation unless shared again.
+
+## One problem across several sessions
+
+| Parent’s request | Agent’s responsibility | Effect on the archive |
+| --- | --- | --- |
+| “Archive the page we just made.” | Identify the exercise and question, save the editable project and working output, test the entry and follow the chosen delivery mode. | One folder for the approach, with a stable reference. |
+| “Find the one with the blue line and improve it here.” | Locate the earlier project, check the version, extract it into the current workspace and preview the change there. | The archived version stays intact. |
+| “Archive this improvement.” | Compare the original revision with the latest checkout, resolve intervening edits and return only approved changes. Record the reason and checks in the commit. | Update the same entry with recoverable history, or add another approach if both should stay visible. |
+
+An exercise number can repeat across chapters. Match the book, chapter, section or exercise, question and part against the PDF. See [how to keep two approaches to the same question](ARCHIVING.md#one-question-multiple-approaches).
 
 ## Browse the shelf
 
@@ -51,7 +61,8 @@ The root holds the shared entrance. Every book and edition has its own top-level
 Open-Library.command           Mac launcher
 server.mjs                     Read-only local server and /api/library
 index.html                     Searchable book and chapter directory
-find.mjs                       Agent lookup from a checkout without a server
+find.mjs                       Agent lookup and optional Git history
+take.mjs                       Extract one project or check its base revision
 search.mjs                     Shared search for the shelf and lookup command
 check.mjs                      Read-only catalogue and registration checks
 Independent-Activities/        Originals and a local-only Inbox
@@ -75,13 +86,15 @@ The shelf reads the book files on refresh. Each activity opens in its own page. 
 Start with [AGENTS.md](AGENTS.md) and check the current working tree. The lookup runs with Node.js 22 from the repository root. It reads the same book and activity files as the shelf, without installing packages, starting a server or reading browser storage.
 
 ```sh
+npm run --silent find -- --history "blue line"
+npm run --silent find -- --book g8 --chapter 1 --question '6(a)'
 npm run --silent find -- --book g8 --chapter 3
 npm run --silent find -- --book g8 --page 236
 npm run --silent find -- --book g8 "Tangent ratio"
 npm run --silent find -- --book cambridge --chapter 15
 ```
 
-Results include the book root, matching folders, known PDF references and any activity manifests and URLs. Paths are relative to the book root. Omit the book to search across editions. Check all matches when numbers repeat, as in the two G8 chapters numbered 2. A page lookup covers mapped ranges and chapter starts. Check the source PDF for exact exercises and unmapped pages. Inspect the actual activity and its Git history before revising it. Keep personal notes and chat logs out of this public repository.
+Results include the book root, matching folders, known PDF references and any activity manifests and URLs. Use the repository-relative `path` with `npm run take`. The shorter `manifest` and topic folders are relative to the book root. Omit the book to search across editions. Check all matches when numbers repeat, as in the two G8 chapters numbered 2. A page lookup covers mapped ranges and chapter starts. Check the source PDF for exact exercises and unmapped pages. Inspect the actual activity and its Git history before revising it. Keep personal notes and chat logs out of this public repository.
 
 ## Register a new activity
 
@@ -147,7 +160,7 @@ This repository is public. Confirm permission for new books, scans and other thi
 
 ## Build and check
 
-Run `npm run check` to list the discovered activities and report registration problems. Run `npm test` to check the directory and workbook. To rebuild the optional G8 offline lab, run these commands at the root with Node.js 22 and npm. Commit generated files with their sources.
+The [round-trip test](roundtrip.test.mjs) uses isolated local Git repositories to verify retrieval, editing, re-archiving, stale-copy detection and recovery of a previous version. It never contacts GitHub. Run `npm run check` to list the discovered activities and report registration problems. Run `npm test` to check the directory and workbook. To rebuild the optional G8 offline lab, run these commands at the root with Node.js 22 and npm. Commit generated files with their sources.
 
 ```sh
 npm ci

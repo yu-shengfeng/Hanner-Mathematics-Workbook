@@ -379,7 +379,7 @@
               <input
                 type="search"
                 aria-label="Search this book"
-                placeholder="Search by topic or PDF page"
+                placeholder="Search topic, question or PDF page"
               />
             </label>
           </div>
@@ -505,7 +505,12 @@
                 .join(' · ')
               activity.lastElementChild.before(node('span', '', label))
               parent.append(activity)
-              const credit = [item.source, item.note, item.provenance]
+              const credit = [
+                item.source,
+                item.question,
+                item.note,
+                item.provenance,
+              ]
                 .filter(Boolean)
                 .join(' · ')
               if (credit) parent.append(node('p', 'credit', credit))
@@ -562,7 +567,7 @@
           : 'Chapters'
         $('input').placeholder = current.collection
           ? 'Search independent activities'
-          : 'Search by topic or PDF page'
+          : 'Search topic, question or PDF page'
         $('input').setAttribute('aria-label', $('input').placeholder)
         books.forEach((book, i) => {
           const night =
