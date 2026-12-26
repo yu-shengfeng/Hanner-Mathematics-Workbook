@@ -49,3 +49,11 @@ This repository is public. Keep names, scores, student work and personal screens
 Keep the book, section and approved commit ID for next time. To go back, ask to preview the earlier checkpoint first. For a published change, request a revert commit that preserves history.
 
 > Continue from the approved tangent activity. Keep it unchanged. Check Exercise 3C in the same section and propose one follow-up question. Local preview only.
+
+## Bring in finished work
+
+Send the following request to the agent that made the activity. Include the files or a link it can access. You can ask for any layout or method.
+
+> Archive the finished activity in [Hanner Mathematics Workbook](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook). Follow [the archive guide](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/blob/main/ARCHIVING.md). Keep the original project intact. Save a working copy with its assets. Verify any source question, label changes to it, and keep alternative explanations separate. If the source is uncertain, use the local Inbox. Show me the shelf link and checks before making a commit. Local preview only.
+
+If the work is entirely your own, say that it belongs in **Independent activities → Originals**. For a live website you can request a link instead of a snapshot. Say whether the agent should leave the work on this computer, commit it locally or push it to the public repository.

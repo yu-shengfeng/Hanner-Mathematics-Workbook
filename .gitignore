@@ -4,3 +4,6 @@ node_modules/
 .playwright-cli/
 !G8-S1-New-Work-Book-6.11/reference/G8-S1-New-Work-Book-6.11.pdf
 !Cambridge-IGCSE-Mathematics-Core-and-Extended-Second-Edition/reference/Cambridge-IGCSE-Mathematics-Core-and-Extended-Second-Edition.pdf
+
+# Unclassified local work stays out of public history.
+/Independent-Activities/Inbox/

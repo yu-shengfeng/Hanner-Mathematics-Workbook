@@ -398,6 +398,28 @@
         color: var(--muted);
         margin-top: 7px;
       }
+      .archive {
+        display: block;
+        margin-top: 28px;
+        padding: 16px 4px;
+        border-top: 1px solid var(--line);
+        font-weight: 600;
+        color: var(--teal);
+      }
+      .archive:hover,
+      .archive[aria-current] {
+        text-decoration: underline;
+      }
+      .archive small {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .entry .credit {
+        margin: 5px 12px 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
     </style>
   </head>
   <body>
@@ -426,13 +448,14 @@
             <span id="count"></span>
           </div>
           <nav aria-label="Books"></nav>
+          <div id="collections"></div>
         </aside>
         <article>
           <h1></h1>
           <p id="subtitle"></p>
           <div class="section-title">
             <div>
-              <h2>Chapters</h2>
+              <h2 id="category">Chapters</h2>
               <div id="total" aria-live="polite"></div>
             </div>
             <label class="search">
@@ -527,7 +550,8 @@
         list.replaceChildren()
         let count = 0
         for (const chapter of current.chapters) {
-          const pageNumber = /^\d+$/.test(q) ? Number(q) : null
+          const pageNumber =
+            !current.collection && /^\d+$/.test(q) ? Number(q) : null
           const matches =
             !q ||
             (pageNumber
@@ -536,7 +560,9 @@
           function includes(item) {
             if (!pageNumber)
               return (
-                item.title +
+                [item.title, item.source, item.note, item.provenance]
+                  .filter(Boolean)
+                  .join(' ') +
                 ' ' +
                 item.folder
                   .slice(chapter.folder.length + 1)
@@ -581,7 +607,7 @@
           heading.append(title)
           if (chapter.page && current.pdf)
             heading.append(pageLabel(chapter.page))
-          heading.append(planButton(chapter))
+          if (!current.collection) heading.append(planButton(chapter))
           section.append(heading)
           // Fold large sets by their existing folder hierarchy without prescribing its depth.
           function renderEntries(parent, items, depth) {
@@ -614,16 +640,41 @@
               const activity = link(item.url, item.title, 'activity', 'arrow')
               const mark = link('', '', '', 'activity').firstElementChild
               activity.prepend(mark)
-              activity.lastElementChild.before(
-                node('span', '', 'PDF ' + item.pdf),
-              )
+              const label = [
+                item.kind === 'extension'
+                  ? 'Extension'
+                  : item.kind === 'original'
+                    ? 'Original'
+                    : item.kind === 'unclassified'
+                      ? 'Awaiting review'
+                      : '',
+                item.pdf ? 'PDF ' + item.pdf : '',
+                item.url.startsWith('http') ? 'External link' : '',
+              ]
+                .filter(Boolean)
+                .join(' · ')
+              activity.lastElementChild.before(node('span', '', label))
               parent.append(activity)
+              const credit = [item.source, item.note, item.provenance]
+                .filter(Boolean)
+                .join(' · ')
+              if (credit) parent.append(node('p', 'credit', credit))
               count++
             }
           }
           renderEntries(section, activities, chapter.folder.split('/').length)
           if (!chapter.activities.length)
-            section.append(node('p', 'empty', 'No activities yet'))
+            section.append(
+              node(
+                'p',
+                'empty',
+                current.collection
+                  ? chapter.folder === 'Inbox'
+                    ? 'Unverified items stay on this computer until their source is confirmed.'
+                    : 'Independent work without a textbook reference will appear here.'
+                  : 'No activities yet',
+              ),
+            )
           if (topics.length) {
             const details = node('details')
             details.open = !!q
@@ -652,19 +703,21 @@
         $('#total').textContent =
           count + (count === 1 ? ' activity' : ' activities')
         if (!list.children.length)
-          list.append(
-            node(
-              'p',
-              'entry',
-              'No matches in this book. Try a different term.',
-            ),
-          )
+          list.append(node('p', 'entry', 'No matches. Try a different term.'))
       }
       function selectBook() {
         const id = new URL(location.href).searchParams.get('book')
         current = books.find((book) => book.id === id) || books[0]
         document.title = current.title + ' · Hanner'
         $('nav').replaceChildren()
+        $('#collections').replaceChildren()
+        $('#category').textContent = current.collection
+          ? 'Collections'
+          : 'Chapters'
+        $('input').placeholder = current.collection
+          ? 'Search independent activities'
+          : 'Search by topic or PDF page'
+        $('input').setAttribute('aria-label', $('input').placeholder)
         books.forEach((book, i) => {
           const night =
             book.id === 'cambridge' || (book.id !== 'g8' && i % 2 === 1)
@@ -672,6 +725,13 @@
           a.href = '?book=' + encodeURIComponent(book.id)
           a.dataset.theme = night ? 'night' : 'green'
           if (book === current) a.setAttribute('aria-current', 'page')
+          if (book.collection) {
+            a.className = 'archive'
+            a.textContent = book.title + ' →'
+            a.append(node('small', '', 'Originals and local inbox'))
+            $('#collections').append(a)
+            return
+          }
           a.innerHTML = cover(night)
           const copy = node('span', '')
           copy.append(
@@ -685,7 +745,7 @@
         $('h1').textContent = current.title
         $('#subtitle').textContent = [
           current.subtitle,
-          current.pages + ' pages',
+          current.pages && current.pages + ' pages',
         ]
           .filter(Boolean)
           .join(' · ')
@@ -710,8 +770,9 @@
               notice.textContent = 'No books are available yet.'
             return
           }
+          const bookCount = books.filter((b) => !b.collection).length
           $('#count').textContent =
-            books.length + (books.length === 1 ? ' book' : ' books')
+            bookCount + (bookCount === 1 ? ' book' : ' books')
           $('input').oninput = renderChapters
           selectBook()
           notice.hidden = !data.warnings?.length

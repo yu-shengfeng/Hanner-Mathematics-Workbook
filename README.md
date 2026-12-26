@@ -2,6 +2,8 @@
 
 **Skills used** · `pdf` for source pages and pagination, `frontend-skill` for the desktop layout, and `playwright` for browser checks. The 3D scene uses Three.js. The other activities use SVG and JavaScript. The standalone file needs no plugins.
 
+**Already have a finished activity?** Give its creator or agent the [archive instructions](ARCHIVING.md) and [agent guide](AGENTS.md). Work made outside this repository can keep its original layout, tools and files. The [parent guide](PARENT-GUIDE.md#bring-in-finished-work) includes a request to copy.
+
 ## Start here
 
 Double-click [Open-Library.command](Open-Library.command) on a Mac or run `npm start` once from the repository root with Node.js 22 or later. Open the [local bookshelf](http://127.0.0.1:4173/) in a desktop browser. No package installation is needed to browse the checked-in library. Keep the server running while you use it.
@@ -23,6 +25,17 @@ For a self-contained copy of just the samples, **[download the offline lab](http
 
 To keep both complete books locally, download the repository ZIP and extract it. The standalone lab includes the original pages for its six activities. The complete books live separately in their own folders.
 
+### Work created elsewhere
+
+| What the work explains | How to file it |
+| --- | --- |
+| An existing example or question | Keep it under the matching chapter, next to other approaches. |
+| A variation on a textbook problem | Use the same chapter. Mark it **Extension** and record the original question and the change. |
+| A new problem with no textbook source | Use [Independent activities](http://127.0.0.1:4173/?book=independent) → **Originals**. |
+| A source that still needs checking | Keep it in the local **Inbox** until its destination is clear. Git ignores this folder. |
+
+An archive can contain a working snapshot with its assets or a link to a live service. A link depends on that service remaining available. The collection starts empty. Full procedures and manifest examples are in [ARCHIVING.md](ARCHIVING.md).
+
 ## How the library is organised
 
 The root holds the shared entrance. Every book and edition has its own top-level folder. The directory inside follows that book’s units, chapters and topics. Empty folders contain a zero-byte `.gitkeep`. They reserve space for future requests.
@@ -31,7 +44,9 @@ The root holds the shared entrance. Every book and edition has its own top-level
 Open-Library.command           Mac launcher
 server.mjs                     Read-only local server and /api/library
 index.html                     Searchable book and chapter directory
-planner.js                     Private requests and review stages
+planner.js                     Browser-local requests and review stages
+check.mjs                      Read-only catalogue and registration checks
+Independent-Activities/        Originals and a local-only Inbox
 <Book-title-and-edition>/
   book.json                    Edition, source PDF and ordered chapter folders
   README.md                    Edition notes and page map
@@ -111,7 +126,7 @@ This repository is public. Confirm permission for new books, scans and other thi
 
 ## Build and check
 
-Run `npm test` to check the directory and workbook. To rebuild the optional G8 offline lab, run these commands at the root with Node.js 22 and npm. Commit generated files with their sources.
+Run `npm run check` to list the discovered activities and report registration problems. Run `npm test` to check the directory and workbook. To rebuild the optional G8 offline lab, run these commands at the root with Node.js 22 and npm. Commit generated files with their sources.
 
 ```sh
 npm ci

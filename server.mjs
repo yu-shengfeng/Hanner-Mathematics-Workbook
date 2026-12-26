@@ -39,7 +39,15 @@ async function within(dir, filename) {
   if (!resolved.startsWith(dir + path.sep)) throw Error('Outside library')
   return resolved
 }
-async function discover(dir, chapter, prefix, entries, warnings, pages) {
+async function discover(
+  dir,
+  chapter,
+  prefix,
+  entries,
+  warnings,
+  pages,
+  collection,
+) {
   const actions = []
   const skip = new Set(['node_modules', '__pycache__', 'venv', 'coverage'])
   async function visit(folder) {
@@ -59,9 +67,17 @@ async function discover(dir, chapter, prefix, entries, warnings, pages) {
       if (!child.isFile() || child.name !== 'activity.json') continue
       try {
         const base = path.join(dir, folder)
-        const { title, pdf, entry, id, order } = await readJson(
-          path.join(base, child.name),
-        )
+        const {
+          title,
+          pdf,
+          entry,
+          id,
+          order,
+          kind = 'direct',
+          source,
+          note,
+          provenance,
+        } = await readJson(path.join(base, child.name))
         if (
           !title ||
           typeof title !== 'string' ||
@@ -69,20 +85,45 @@ async function discover(dir, chapter, prefix, entries, warnings, pages) {
           !entry
         )
           throw Error('Missing title or entry')
-        const ranges = String(pdf)
-          .split(',')
-          .map((s) => s.trim())
-        for (const range of ranges) {
-          const [first, last = first] = range.split(/[–-]/).map(Number)
-          if (
-            !/^\d+(?:[–-]\d+)?$/.test(range) ||
-            first < 1 ||
-            last < first ||
-            last > pages
-          )
-            throw Error('Invalid PDF position')
+        for (const text of [source, note, provenance]) {
+          if (text !== undefined && (typeof text !== 'string' || !text.trim()))
+            throw Error('Expected a nonempty source, note or provenance string')
         }
-        const a = { folder, title, pdf: String(pdf), order }
+        if (collection) {
+          const expected = chapter === 'Inbox' ? 'unclassified' : 'original'
+          if (kind !== expected || pdf != null || source != null)
+            throw Error(
+              'Use kind ' + expected + ' without textbook references here',
+            )
+        } else {
+          if (!['direct', 'extension'].includes(kind))
+            throw Error('Expected a direct activity or extension')
+          if (kind === 'extension' && !source)
+            throw Error('An extension needs a source question or section')
+          const ranges = String(pdf)
+            .split(',')
+            .map((s) => s.trim())
+          for (const range of ranges) {
+            const [first, last = first] = range.split(/[–-]/).map(Number)
+            if (
+              !/^\d+(?:[–-]\d+)?$/.test(range) ||
+              first < 1 ||
+              last < first ||
+              last > pages
+            )
+              throw Error('Invalid PDF position')
+          }
+        }
+        const a = {
+          folder,
+          title,
+          pdf: collection ? undefined : String(pdf),
+          order,
+          kind,
+          source,
+          note,
+          provenance,
+        }
         if (/^https?:\/\//.test(entry)) a.url = new URL(entry).href
         else {
           if (
@@ -122,7 +163,12 @@ async function discover(dir, chapter, prefix, entries, warnings, pages) {
       }
     }
   }
-  const root = await within(dir, chapter)
+  const root = await within(dir, chapter).catch((error) => {
+    if (collection && chapter === 'Inbox' && error.code === 'ENOENT')
+      return null
+    throw error
+  })
+  if (!root) return []
   await visit(path.relative(dir, root))
   return actions.sort(
     (a, b) =>
@@ -150,7 +196,7 @@ export async function library(root = libraryRoot) {
         if (error.code === 'ENOENT') continue
         throw error
       }
-      const { id, title, subtitle, pages } = data
+      const { id, title, subtitle, pages, collection = false } = data
       if (
         !id ||
         !title ||
@@ -158,17 +204,21 @@ export async function library(root = libraryRoot) {
         books.some((b) => b.id === id)
       )
         throw Error('Invalid or duplicate book ID')
+      if (!collection && (!Number.isInteger(pages) || pages < 1))
+        throw Error('Missing book page count')
       const prefix = '/books/' + id
       const book = {
         id,
         title,
         subtitle,
         pages,
-        pdf: prefix + '/source.pdf',
+        collection,
+        folder: d.name,
+        pdf: collection ? null : prefix + '/source.pdf',
         offline: null,
         chapters: [],
       }
-      bookFiles.set(book.pdf, await within(dir, data.pdf))
+      if (!collection) bookFiles.set(book.pdf, await within(dir, data.pdf))
       if (data.lab) {
         book.offline = prefix + '/offline.html'
         bookFiles.set(book.offline, await within(dir, data.lab.entry))
@@ -194,6 +244,7 @@ export async function library(root = libraryRoot) {
           bookEntries,
           warnings,
           pages,
+          collection,
         )
         book.chapters.push({
           folder,
@@ -218,6 +269,7 @@ export async function library(root = libraryRoot) {
   }
   books.sort(
     (a, b) =>
+      Number(a.collection) - Number(b.collection) ||
       Number(b.offline !== null) - Number(a.offline !== null) ||
       a.title.localeCompare(b.title),
   )

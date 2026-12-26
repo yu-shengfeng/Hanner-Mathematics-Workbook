@@ -133,3 +133,86 @@ test('nested activities refresh independently and a bad manifest does not hide s
     assert.equal(await asset.text(), 'document.title = "' + id + '"')
   }
 })
+
+test('independent activities need no PDF and extensions retain their source', async (t) => {
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'archive-')))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const get = await start(t, root)
+  const refresh = async () => (await get('/api/library')).json()
+  const collection = join(root, 'Independent-Activities')
+  const workbook = join(root, 'Workbook')
+  const json = (file, data) => writeFile(file, JSON.stringify(data))
+  async function add(dir, title, metadata) {
+    const app = join(dir, title)
+    await mkdir(app, { recursive: true })
+    await writeFile(join(app, 'index.html'), '<title>' + title + '</title>')
+    await json(join(app, 'activity.json'), {
+      title,
+      entry: 'index.html',
+      ...metadata,
+    })
+  }
+
+  await add(join(collection, 'Originals'), 'Garden', { kind: 'original' })
+  await json(join(collection, 'book.json'), {
+    id: 'independent',
+    title: 'Independent activities',
+    collection: true,
+    chapters: ['Originals', 'Inbox'].map((folder) => ({
+      title: folder,
+      folder,
+    })),
+  })
+  const first = await refresh()
+  const independent = first.books.find((b) => b.id === 'independent')
+  assert.equal(independent?.collection, true)
+  assert.ok(!independent.pdf && !independent.pages)
+  const initial = independent.chapters.find((c) => c.folder === 'Originals')
+  assert.equal(initial.activities[0].title, 'Garden')
+
+  await add(join(collection, 'Inbox'), 'Puzzle', { kind: 'unclassified' })
+  const extension = {
+    kind: 'extension',
+    pdf: '1',
+    source: 'Exercise A',
+    note: 'New values',
+    provenance: 'Adapted from a classroom worksheet',
+  }
+  const chapter = join(workbook, 'Shapes')
+  await add(chapter, 'Variations', extension)
+  await writeFile(join(workbook, 'book.pdf'), '%PDF-1.4')
+  await json(join(workbook, 'book.json'), {
+    id: 'workbook',
+    title: 'Workbook',
+    pages: 1,
+    pdf: 'book.pdf',
+    chapters: [{ title: 'Shapes', folder: 'Shapes', page: 1 }],
+  })
+
+  const { books, warnings } = await refresh()
+  assert.deepEqual(warnings, [])
+  const { chapters } = books.find((b) => b.id === 'independent')
+  const originals = chapters.find((c) => c.folder === 'Originals')
+  const inbox = chapters.find((c) => c.folder === 'Inbox')
+  const [shapes] = books.find((b) => b.id === 'workbook').chapters
+  for (const [section, title, fields] of [
+    [originals, 'Garden', { kind: 'original' }],
+    [inbox, 'Puzzle', { kind: 'unclassified' }],
+    [shapes, 'Variations', extension],
+  ]) {
+    const activity = section.activities.find((a) => a.title === title)
+    assert.ok(activity, title)
+    if (!fields.pdf) assert.ok(!activity.pdf)
+    for (const [key, value] of Object.entries(fields)) {
+      assert.equal(activity[key], value, title + ' ' + key)
+    }
+    const res = await get(activity.url)
+    assert.equal(res.status, 200)
+    assert.equal(await res.text(), '<title>' + title + '</title>')
+  }
+
+  await add(chapter, 'MissingPage', { ...extension, pdf: undefined })
+  const invalid = await refresh()
+  assert.ok(invalid.warnings.some((message) => message.includes('MissingPage')))
+  assert.deepEqual(invalid.books, books)
+})

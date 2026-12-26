@@ -53,7 +53,10 @@
       const v = Object.fromEntries(new FormData(form))
       output.value = [
         context,
-        'Source folder: ' + (chapter.topic?.folder || chapter.folder),
+        'Source folder: ' +
+          book.folder +
+          '/' +
+          (chapter.topic?.folder || chapter.folder),
         v.section.trim() ? 'Section: ' + v.section.trim() : '',
         v.pages.trim() ? 'PDF: ' + v.pages.trim() : '',
         'Stage: ' +

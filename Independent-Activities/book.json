@@ -1,0 +1,10 @@
+{
+  "id": "independent",
+  "title": "Independent activities",
+  "subtitle": "Original work and items awaiting a source check",
+  "collection": true,
+  "chapters": [
+    { "folder": "Originals", "title": "Originals" },
+    { "folder": "Inbox", "title": "Inbox · Local review only" }
+  ]
+}
