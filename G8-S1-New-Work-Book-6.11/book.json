@@ -1,0 +1,53 @@
+{
+  "id": "g8",
+  "title": "G8 S1 New Work Book 6.11",
+  "subtitle": "Grade 8 · Semester 1 · Algebra, geometry and trigonometry",
+  "pages": 278,
+  "pdf": "reference/G8-S1-New-Work-Book-6.11.pdf",
+  "chapters": [
+    {
+      "folder": "01-Algebraic-Expansions-and-Factorisations",
+      "title": "01 · Algebraic Expansions and Factorisations",
+      "page": 92
+    },
+    {
+      "folder": "02-Indices-and-Standard-Form",
+      "title": "02 · Indices and Standard Form",
+      "page": 152
+    },
+    {
+      "folder": "03-Pythagoras-Theorem-and-Trigonometry",
+      "title": "03 · Pythagoras’ Theorem and Trigonometry",
+      "page": 222
+    },
+    {
+      "folder": "04-Coordinate-Geometry",
+      "title": "04 · Coordinate Geometry",
+      "page": 17
+    },
+    {
+      "folder": "06-Triangles-Polygons-and-Congruence",
+      "title": "06 · Triangles, Polygons and Congruence",
+      "page": 22
+    },
+    {
+      "folder": "02-Algebraic-Fractions-Equations-and-Inequalities",
+      "title": "02 · Algebraic Fractions, Equations and Inequalities (insert)",
+      "page": 184
+    },
+    {
+      "folder": "Appendices",
+      "title": "Appendices",
+      "page": 266
+    }
+  ],
+  "lab": {
+    "entry": "index.html"
+  },
+  "topicMaps": [
+    "docs/algebra.md",
+    "docs/appendices.md",
+    "docs/geometry.md",
+    "docs/trigonometry-and-coordinates.md"
+  ]
+}

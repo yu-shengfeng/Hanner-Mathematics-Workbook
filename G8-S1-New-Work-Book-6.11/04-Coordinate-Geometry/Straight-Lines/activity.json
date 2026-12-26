@@ -1,0 +1,40 @@
+{
+  "id": "lines",
+  "title": "Equation of a straight line",
+  "entry": "index.html",
+  "pdf": "17, 18, 21",
+  "order": 50,
+  "lab": {
+    "chapter": "Coordinate Geometry",
+    "ref": "Ch. 4 · 1, 2, 6",
+    "activity": "Gradient · Straight lines · Simultaneous equations",
+    "pages": [
+      [
+        18,
+        18,
+        "Straight lines"
+      ],
+      [
+        17,
+        17,
+        "Gradient"
+      ],
+      [
+        21,
+        21,
+        "Simultaneous equations"
+      ]
+    ],
+    "label": "Straight lines",
+    "goal": "Can you move the blue line without changing how steep it is?",
+    "quiz": "Where does y = 2x − 1 cross the y-axis?",
+    "options": [
+      "(1, 0)",
+      "(0, 1)",
+      "(0, −1)"
+    ],
+    "answer": 2,
+    "hint": "Every point on the y-axis has x = 0.",
+    "why": "Set x = 0. Then y = 2 × 0 − 1 = −1."
+  }
+}

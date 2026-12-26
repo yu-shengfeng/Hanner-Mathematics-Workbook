@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "build": "cd G8-S1-New-Work-Book-6.11 && node build.mjs",
-    "test": "cd G8-S1-New-Work-Book-6.11 && node --test tests/*.test.js"
+    "test": "node --test server.test.mjs && cd G8-S1-New-Work-Book-6.11 && node --test tests/*.test.js",
+    "start": "node server.mjs"
   },
   "dependencies": {
     "three": "0.181.2"

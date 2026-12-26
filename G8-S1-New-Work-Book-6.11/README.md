@@ -40,9 +40,18 @@ The adjustable values, tower model units, challenges and feedback are original t
 
 The cover is PDF page 1. Two unrelated chapters use the number 2. Their full titles distinguish the folders. The current samples cover only the selected steps in the table above.
 
+## Extend the offline lab
+
+For a new independent project, use [the registration guide](../README.md#register-a-new-activity). The following steps only apply to the shared sample format. The shelf always opens the individual entry. The optional combined file is for offline use.
+
+1. Work inside the requested folder, for example [Straight Lines](04-Coordinate-Geometry/Straight-Lines/). The default export of `lesson.js` receives `{ stage, controls, setPage }` and can return a cleanup function.
+2. Its own `activity.json` contains the sample ID, title, entry, PDF positions and a `lab` object with the section, quick check, zero-based answer index, hint and explanation. Each `lab.pages` row contains the PDF position, printed page and short heading. Call `setPage(pdfPosition)` as the example changes.
+3. After `npm ci` at the repository root, run `node build.mjs lines` inside this workbook to rebuild only Straight Lines. Substitute the relevant ID for another sample. Check that folder’s standalone HTML and shelf entry.
+4. To refresh the combined export after merging changes, the maintainer runs `npm run build` and `npm test` at the repository root. The build discovers lab entries from their folders. No hand-written list is needed.
+
 ## Render source pages
 
-The standalone lab bundles only the pages listed in [shared/catalog.js](shared/catalog.js). Use the PDF viewer’s one-based counter for the image filenames. The second value in each mapping is the page number printed on the paper. For example, the five-piece dissection is PDF 223 and print 95.
+Each standalone entry embeds the source pages specified in its own manifest. The [catalogue loader](shared/catalog.js) discovers the samples during builds. Use the PDF viewer’s one-based counter for the image filenames. The second value in each mapping is the page number printed on the paper. For example, the five-piece dissection is PDF 223 and print 95.
 
 To refresh the two existing proof images, run the following commands inside this book’s folder with Python and PyMuPDF installed.
 

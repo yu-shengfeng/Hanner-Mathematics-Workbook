@@ -510,3 +510,16 @@ summary {
   flex-wrap: wrap;
   background: white;
 }
+
+.shelf-link {padding:7px 12px; border:1px solid #accbc0; color:var(--teal); border-radius:8px;font-size:14px;font-weight:600}
+
+.layout.single {
+  display: block;
+}
+.single:not(.compare) main {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.single:not(.compare) .paper {
+  grid-template-columns: minmax(0, 1fr) 294px;
+}

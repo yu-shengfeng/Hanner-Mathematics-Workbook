@@ -1,0 +1,35 @@
+{
+  "id": "pythagoras",
+  "title": "Pythagoras’ theorem",
+  "entry": "index.html",
+  "pdf": "222, 223",
+  "order": 30,
+  "lab": {
+    "chapter": "Pythagoras’ Theorem and Trigonometry",
+    "ref": "3.1",
+    "activity": "Activity · Steps 1–4",
+    "pages": [
+      [
+        222,
+        94,
+        "Steps 1–2 · The squares"
+      ],
+      [
+        223,
+        95,
+        "Steps 3–4 · The dissection"
+      ]
+    ],
+    "label": "Pythagoras’ theorem",
+    "goal": "Can five pieces cover the square on the longest side without any gaps?",
+    "quiz": "For the 3 cm and 4 cm legs in the book, what is the area of the new square?",
+    "options": [
+      "25 cm²",
+      "5 cm²",
+      "49 cm²"
+    ],
+    "answer": 0,
+    "hint": "Add the two areas before finding any lengths.",
+    "why": "3² + 4² = 9 + 16 = 25 cm². Its side length is 5 cm."
+  }
+}

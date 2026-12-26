@@ -1,0 +1,135 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { once } from 'node:events'
+import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { shelf } from './server.mjs'
+
+async function start(t, root) {
+  const server = shelf(root).listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  t.after(() => new Promise((resolve) => server.close(resolve)))
+  const base = 'http://127.0.0.1:' + server.address().port
+  return (path, options) => fetch(new URL(path, base), options)
+}
+
+test('the shelf serves both textbooks, individual G8 samples and the complete offline lab', async (t) => {
+  const get = await start(t)
+  const { books } = await (await get('/api/library')).json()
+  const g8 = books.find((b) => b.id === 'g8')
+  const cambridge = books.find((b) => b.id === 'cambridge')
+  assert.equal(g8.pages, 278)
+  assert.equal(cambridge.pages, 714)
+  assert.ok(cambridge.chapters.length >= 24)
+  assert.ok(g8.chapters.flatMap((c) => c.topics).length >= 88)
+  for (const book of [g8, cambridge]) {
+    const res = await get(book.pdf, { headers: { Range: 'bytes=0-4' } })
+    assert.equal(res.status, 206)
+    assert.match(res.headers.get('content-range'), /^bytes 0-4\/\d+$/)
+    assert.equal(await res.text(), '%PDF-')
+  }
+  const links = g8.chapters.flatMap((c) => c.activities.map((a) => a.url))
+  const ids = [
+    'expansion',
+    'indices',
+    'pythagoras',
+    'elevation',
+    'lines',
+    'triangle',
+  ]
+  for (const id of ids) {
+    const url = '/books/g8/activity/' + id + '/index.html'
+    assert.ok(links.includes(url), url)
+    const page = await get(url)
+    assert.equal(page.status, 200)
+    assert.match(page.headers.get('content-type'), /^text\/html/)
+    assert.ok((await page.text()).length > 0)
+  }
+  assert.equal(g8.offline, '/books/g8/offline.html')
+  const lab = await get('/books/g8/lab')
+  assert.equal(lab.status, 200)
+  assert.match(lab.headers.get('content-type'), /^text\/html/)
+  const html = await lab.text()
+  for (const id of ids) assert.ok(html.includes(id), id)
+  const download = await get(g8.offline)
+  assert.equal(download.status, 200)
+  assert.match(download.headers.get('content-disposition'), /^attachment/)
+  assert.ok((await download.text()) === html)
+  assert.equal((await get('/.git/config')).status, 404)
+  assert.equal((await get('/api/library', { method: 'POST' })).status, 405)
+})
+
+test('nested activities refresh independently and a bad manifest does not hide siblings', async (t) => {
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'shelf-')))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const get = await start(t, root)
+  const refresh = async () => (await get('/api/library')).json()
+  assert.deepEqual((await refresh()).books, [])
+
+  const dir = join(root, 'Workbook')
+  const folder = '01-Shapes'
+  const exercise = join(dir, folder, 'Topic', 'Exercise')
+  const external = 'https://example.org/shapes'
+  async function register(question, id, entry = 'index.html') {
+    const app = join(exercise, question, 'Variant')
+    await mkdir(app, { recursive: true })
+    if (entry === 'index.html') {
+      await mkdir(join(app, 'assets'))
+      await writeFile(
+        join(app, entry),
+        '<script src="./assets/main.js"></script>',
+      )
+      await writeFile(
+        join(app, 'assets/main.js'),
+        'document.title = "' + id + '"',
+      )
+    }
+    await writeFile(
+      join(app, 'activity.json'),
+      JSON.stringify({ id, title: id, entry, pdf: '1' }),
+    )
+  }
+
+  await register('Q1', 'circles')
+  await register('Resources', 'more', external)
+  await writeFile(join(dir, 'book.pdf'), '%PDF-1.4')
+  await writeFile(
+    join(dir, 'book.json'),
+    JSON.stringify({
+      id: 'new',
+      title: 'Workbook',
+      subtitle: 'Geometry',
+      pages: 1,
+      pdf: 'book.pdf',
+      chapters: [{ folder, title: 'Shapes', page: 1 }],
+    }),
+  )
+  const first = await refresh()
+  assert.deepEqual(first.warnings, [])
+  assert.equal(first.books[0].chapters[0].activities.length, 2)
+
+  await register('Q2', 'squares')
+  const updated = await refresh()
+  assert.deepEqual(updated.warnings, [])
+  assert.equal(updated.books[0].chapters[0].activities.length, 3)
+
+  await mkdir(join(exercise, 'Broken'))
+  await writeFile(join(exercise, 'Broken', 'activity.json'), '{')
+  const { books, warnings } = await refresh()
+  assert.ok(Array.isArray(warnings) && warnings.length > 0)
+  assert.ok(warnings.every((w) => typeof w === 'string' && w.trim()))
+  assert.deepEqual(books, updated.books)
+  const links = books[0].chapters[0].activities
+  assert.equal(links.find((a) => a.title === 'more').url, external)
+  for (const id of ['circles', 'squares']) {
+    const { url } = links.find((a) => a.title === id)
+    assert.equal(url, '/books/new/activity/' + id + '/index.html')
+    const page = await get(url)
+    assert.equal(page.status, 200)
+    const [, src] = (await page.text()).match(/src="([^"]+)"/)
+    const asset = await get(new URL(src, page.url))
+    assert.equal(asset.status, 200)
+    assert.equal(await asset.text(), 'document.title = "' + id + '"')
+  }
+})

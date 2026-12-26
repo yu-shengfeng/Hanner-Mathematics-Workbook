@@ -1,125 +1,41 @@
-export const lessons = [
-  {
-    id: 'expansion',
-    folder: '01-Algebraic-Expansions-and-Factorisations/Expansion',
-    chapter: 'Algebraic Expansions and Factorisations',
-    ref: '1.1.2',
-    activity: 'Activity · Example 6(a)',
-    pages: [
-      [96, 97, 'WXYZ area model'],
-      [97, 98, 'Example 6(a)'],
-    ],
-    title: 'Expansion of (a + b)(c + d)',
-    label: 'Expanding brackets',
-    goal: 'Why do two pairs of terms give four products? Find the area of WXYZ in two ways.',
-    quiz: 'In (p + 2)(p + 5), which terms combine to give 7p?',
-    options: ['p² and 10', '5p and 2p', '2p and 10'],
-    answer: 1,
-    hint: 'Only terms with the same power of p can be combined.',
-    why: 'p × 5 and 2 × p give 5p + 2p. The full result is p² + 7p + 10.',
-  },
-  {
-    id: 'indices',
-    folder: '02-Indices-and-Standard-Form/Negative-Indices',
-    chapter: 'Indices and Standard Form',
-    ref: '2.3',
-    activity: 'Negative Indices · Example 16',
-    pages: [
-      [169, 170, 'Cancelling factors'],
-      [170, 171, 'Negative powers and Example 16'],
-    ],
-    title: 'Negative indices',
-    label: 'Negative indices',
-    goal: 'What does a negative exponent mean? Compare cancelling factors with subtracting indices.',
-    quiz: 'How do you write 2b⁻⁵ with a positive index, for b ≠ 0?',
-    options: ['1 / (32b⁵)', '−2b⁵', '2 / b⁵'],
-    answer: 2,
-    hint: 'Which part of the expression carries the index −5?',
-    why: 'Only b has the index −5. The 2 stays in the numerator.',
-  },
-  {
-    id: 'pythagoras',
-    folder: '03-Pythagoras-Theorem-and-Trigonometry/Pythagoras',
-    chapter: 'Pythagoras’ Theorem and Trigonometry',
-    ref: '3.1',
-    activity: 'Activity · Steps 1–4',
-    pages: [
-      [222, 94, 'Steps 1–2 · The squares'],
-      [223, 95, 'Steps 3–4 · The dissection'],
-    ],
-    title: 'Pythagoras’ theorem',
-    label: 'Pythagoras’ theorem',
-    goal: 'Can five pieces cover the square on the longest side without any gaps?',
-    quiz: 'For the 3 cm and 4 cm legs in the book, what is the area of the new square?',
-    options: ['25 cm²', '5 cm²', '49 cm²'],
-    answer: 0,
-    hint: 'Add the two areas before finding any lengths.',
-    why: '3² + 4² = 9 + 16 = 25 cm². Its side length is 5 cm.',
-  },
-  {
-    id: 'elevation',
-    folder: '03-Pythagoras-Theorem-and-Trigonometry/Elevation',
-    chapter: 'Pythagoras’ Theorem and Trigonometry',
-    ref: 'Ch. 3 · 5',
-    activity: 'Line of sight · Steps 1–5',
-    pages: [
-      [13, 13, 'Line of sight'],
-      [14, 14, 'From a diagram to an equation'],
-    ],
-    title: 'Angles of elevation and depression',
-    label: 'Elevation & depression',
-    goal: 'Move the house closer. Will the angle at the top of the tower grow or shrink?',
-    quiz: 'Why do the two marked angles have the same size?',
-    options: [
-      'Vertically opposite angles',
-      'Alternate interior angles',
-      'Both are right angles',
-    ],
-    answer: 1,
-    hint: 'The line of sight crosses two parallel horizontals.',
-    why: 'The line of sight is a transversal. The angles lie inside the parallels on opposite sides of it.',
-  },
-  {
-    id: 'lines',
-    folder: '04-Coordinate-Geometry/Straight-Lines',
-    chapter: 'Coordinate Geometry',
-    ref: 'Ch. 4 · 1, 2, 6',
-    activity: 'Gradient · Straight lines · Simultaneous equations',
-    pages: [
-      [18, 18, 'Straight lines'],
-      [17, 17, 'Gradient'],
-      [21, 21, 'Simultaneous equations'],
-    ],
-    title: 'Equation of a straight line',
-    label: 'Straight lines',
-    goal: 'Can you move the blue line without changing how steep it is?',
-    quiz: 'Where does y = 2x − 1 cross the y-axis?',
-    options: ['(1, 0)', '(0, 1)', '(0, −1)'],
-    answer: 2,
-    hint: 'Every point on the y-axis has x = 0.',
-    why: 'Set x = 0. Then y = 2 × 0 − 1 = −1.',
-  },
-  {
-    id: 'triangle',
-    folder: '06-Triangles-Polygons-and-Congruence/Angle-Sum',
-    chapter: 'Triangles, Polygons and Congruence',
-    ref: '6.2.2',
-    activity: 'Angle sum · Cut and rearrange',
-    pages: [
-      [26, 27, 'Drag a vertex'],
-      [25, 26, 'Rearrange the corners'],
-    ],
-    title: 'Angles of a triangle',
-    label: 'Triangle angle sum',
-    goal: 'Can you make one angle larger without changing the sum? Drag a corner, then bring the angles together.',
-    quiz: 'What stays the same when you reshape triangle ABC?',
-    options: [
-      'The sum of all three angles',
-      'The length of AB',
-      'The size of ∠CAB',
-    ],
-    answer: 0,
-    hint: 'Try making one angle larger than 90°. Watch the other two.',
-    why: 'The three interior angles always make a straight angle of 180°.',
-  },
-]
+// Build-time catalogue only. A project without a lab block owns its own build.
+import { readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = fileURLToPath(new URL('../', import.meta.url))
+const book = JSON.parse(readFileSync(join(root, 'book.json'), 'utf8'))
+
+export function discoverLabs(base, chapters) {
+  const found = new Map()
+  function visit(folder) {
+    for (const file of readdirSync(join(base, folder), {
+      withFileTypes: true,
+    })) {
+      if (file.name.startsWith('.') || file.name === 'node_modules') continue
+      if (file.isDirectory()) {
+        visit(folder + '/' + file.name)
+        continue
+      }
+      if (!file.isFile() || file.name !== 'activity.json') continue
+      const path = join(base, folder, file.name)
+      const { id, title, entry, pdf, order, lab } = JSON.parse(
+        readFileSync(path, 'utf8'),
+      )
+      if (!lab) continue
+      if (!id || !title || entry !== 'index.html' || !lab.pages?.length)
+        throw new Error('Invalid lab metadata in ' + path)
+      if (found.has(id))
+        throw new Error('Duplicate lab id ' + id + ' in ' + path)
+      found.set(id, { ...lab, id, title, pdf, order, folder })
+    }
+  }
+  for (const { folder } of chapters) visit(folder)
+  return [...found.values()].sort(
+    (a, b) =>
+      (a.order ?? Infinity) - (b.order ?? Infinity) ||
+      a.folder.localeCompare(b.folder, 'en'),
+  )
+}
+
+export const lessons = discoverLabs(root, book.chapters)

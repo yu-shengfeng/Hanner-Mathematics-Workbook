@@ -1,0 +1,35 @@
+{
+  "id": "indices",
+  "title": "Negative indices",
+  "entry": "index.html",
+  "pdf": "169, 170",
+  "order": 20,
+  "lab": {
+    "chapter": "Indices and Standard Form",
+    "ref": "2.3",
+    "activity": "Negative Indices · Example 16",
+    "pages": [
+      [
+        169,
+        170,
+        "Cancelling factors"
+      ],
+      [
+        170,
+        171,
+        "Negative powers and Example 16"
+      ]
+    ],
+    "label": "Negative indices",
+    "goal": "What does a negative exponent mean? Compare cancelling factors with subtracting indices.",
+    "quiz": "How do you write 2b⁻⁵ with a positive index, for b ≠ 0?",
+    "options": [
+      "1 / (32b⁵)",
+      "−2b⁵",
+      "2 / b⁵"
+    ],
+    "answer": 2,
+    "hint": "Which part of the expression carries the index −5?",
+    "why": "Only b has the index −5. The 2 stays in the numerator."
+  }
+}

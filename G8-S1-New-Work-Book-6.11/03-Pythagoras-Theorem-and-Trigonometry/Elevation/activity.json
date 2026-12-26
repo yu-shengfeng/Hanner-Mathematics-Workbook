@@ -1,0 +1,35 @@
+{
+  "id": "elevation",
+  "title": "Angles of elevation and depression",
+  "entry": "index.html",
+  "pdf": "13, 14",
+  "order": 40,
+  "lab": {
+    "chapter": "Pythagoras’ Theorem and Trigonometry",
+    "ref": "Ch. 3 · 5",
+    "activity": "Line of sight · Steps 1–5",
+    "pages": [
+      [
+        13,
+        13,
+        "Line of sight"
+      ],
+      [
+        14,
+        14,
+        "From a diagram to an equation"
+      ]
+    ],
+    "label": "Elevation & depression",
+    "goal": "Move the house closer. Will the angle at the top of the tower grow or shrink?",
+    "quiz": "Why do the two marked angles have the same size?",
+    "options": [
+      "Vertically opposite angles",
+      "Alternate interior angles",
+      "Both are right angles"
+    ],
+    "answer": 1,
+    "hint": "The line of sight crosses two parallel horizontals.",
+    "why": "The line of sight is a transversal. The angles lie inside the parallels on opposite sides of it."
+  }
+}

@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Mathematics Library · Hanner</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #172b38;
+        --teal: #007965;
+        --line: #d9e2de;
+        --muted: #526875;
+        --pale: #e0f4ea;
+        color: var(--ink);
+        background: #f8f9f5;
+        font:
+          16px/1.5 'Avenir Next',
+          'Segoe UI',
+          Arial,
+          sans-serif;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      a {
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      :focus-visible {
+        outline: 3px solid #df9b21;
+        outline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        background: #fff;
+      }
+      .wrap {
+        max-width: 1380px;
+        margin: auto;
+        padding-inline: 4vw;
+      }
+      .brand,
+      .mast,
+      .section-title,
+      .activity,
+      .chapter,
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .mast {
+        min-height: 76px;
+      }
+      .brand {
+        font-weight: 750;
+        font-size: 28px;
+        letter-spacing: -1.2px;
+      }
+      .mast span {
+        margin-left: 10px;
+        padding-left: 21px;
+        color: var(--muted);
+        border-left: 1px solid var(--line);
+        font-weight: 500;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: clamp(295px, 27vw, 355px) minmax(0, 1fr);
+        gap: 4vw;
+      }
+      aside {
+        padding: 37px 2.2vw 40px 0;
+        min-height: calc(100vh - 77px);
+        border-right: 1px solid var(--line);
+      }
+      .section-title,
+      .chapter {
+        justify-content: space-between;
+      }
+      h2 {
+        font-size: 18px;
+        font-weight: 650;
+      }
+      #count,
+      #total {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      nav {
+        margin: 20px -10px 0;
+        display: grid;
+        gap: 15px;
+      }
+      .book {
+        display: flex;
+        text-align: left;
+        width: 100%;
+        gap: 18px;
+        align-items: center;
+        padding: 14px 12px;
+        background: none;
+        border: 1px solid transparent;
+        border-radius: 13px;
+      }
+      .book:hover {
+        background: #edf3ee;
+      }
+      .book[aria-current] {
+        background: #e3f1e9;
+        border-color: #c9e1d7;
+      }
+      .book[data-theme='night'][aria-current] {
+        background: #e7edf6;
+        border-color: #d0dced;
+      }
+      .book strong {
+        display: block;
+        font-size: 16px;
+        line-height: 1.35;
+      }
+      .book small {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 7px;
+      }
+      .cover {
+        width: 86px;
+        flex: none;
+        height: auto;
+        border-radius: 2px 6px 6px 2px;
+        box-shadow:
+          1px 2px 0 #fff,
+          1px 3px 0 #acb8b2,
+          2px 6px 9px #142f3126;
+      }
+      article {
+        padding: 38px 0 64px;
+        min-width: 0;
+      }
+      .chapter {
+        flex-wrap: wrap;
+      }
+      .chapter h3 {
+        flex: 1 1 190px;
+      }
+      .plan {
+        background: #e3f1e9;
+        border: 1px solid #bfdccf;
+        border-radius: 8px;
+        color: #005846;
+        padding: 6px 11px;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .plan:hover {
+        color: white;
+        background: #007965;
+      }
+      h1 {
+        font:
+          normal clamp(30px, 3vw, 44px) / 1.16 Georgia,
+          serif;
+        letter-spacing: -0.9px;
+      }
+      #subtitle {
+        color: var(--muted);
+        margin: 8px 0 30px;
+      }
+      .search {
+        padding: 9px 12px;
+        border-radius: 8px;
+        border: 1px solid #cad9d2;
+        background: white;
+        color: var(--muted);
+        width: min(55%, 310px);
+      }
+      .search:focus-within {
+        outline: 2px solid var(--teal);
+      }
+      input {
+        border: 0;
+        width: 100%;
+        font-size: 14px;
+        color: var(--ink);
+        min-width: 0;
+        background: transparent;
+        outline: none !important;
+      }
+      .list {
+        margin-top: 14px;
+        border-top: 1px solid #afc2bb;
+      }
+      .entry {
+        border-bottom: 1px solid var(--line);
+        padding: 17px 0;
+      }
+      h3 {
+        font-size: 16px;
+        font-weight: 650;
+        line-height: 1.35;
+      }
+      .pdf {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+      }
+      .activity {
+        padding: 10px 12px;
+        margin-top: 8px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        color: #006b59;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .group {
+        margin-left: 15px;
+        padding-left: 12px;
+        border-left: 2px solid var(--line);
+      }
+      .activity:hover {
+        background: #e8f6ee;
+        border-color: #b4d6c9;
+      }
+      .activity span {
+        margin-left: auto;
+        color: var(--muted);
+        font-weight: 500;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      details {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      summary {
+        cursor: pointer;
+        width: fit-content;
+        font-weight: 600;
+      }
+      summary:hover {
+        color: var(--teal);
+      }
+      .topic {
+        display: grid;
+        grid-template-columns: 1fr 120px auto;
+        align-items: center;
+        gap: 12px;
+        border-top: 1px solid var(--line);
+        padding: 9px 0;
+      }
+      .topic:first-of-type {
+        margin-top: 9px;
+      }
+      .topic .plan {
+        font-size: 13px;
+        padding: 4px 9px;
+        background: white;
+      }
+      .topic .plan:hover {
+        background: var(--teal);
+      }
+      .entry:target {
+        background: #eef6ef;
+      }
+      h3 a:hover {
+        text-decoration: underline;
+      }
+      .empty {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .message {
+        padding-block: 66px;
+        max-width: 780px;
+      }
+      .message p {
+        margin: 18px 0;
+        color: var(--muted);
+      }
+      .message a {
+        color: var(--teal);
+        text-decoration: underline;
+      }
+      code {
+        background: #e6eee8;
+        padding: 4px 9px;
+        border-radius: 6px;
+        color: #005846;
+      }
+      svg {
+        flex-shrink: 0;
+      }
+      body {
+        min-width: 1100px;
+      }
+      .planner {
+        width: 720px;
+        padding: 26px 32px;
+        border: 1px solid #cad9d2;
+        border-radius: 16px;
+        color: var(--ink);
+        background: #fff;
+      }
+      .planner::backdrop {
+        background: #10253470;
+      }
+      .plan-title,
+      .fields {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .planner label {
+        display: block;
+        flex: 1;
+        margin: 12px 0 0;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .planner input,
+      .planner textarea,
+      .planner select {
+        display: block;
+        border: 1px solid #bacdc6;
+        border-radius: 8px;
+        color: var(--ink);
+        width: 100%;
+        padding: 8px 10px;
+        font-family: inherit;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 1.45;
+        margin-top: 4px;
+        resize: vertical;
+      }
+      .planner input:focus,
+      .planner textarea:focus {
+        border-color: var(--teal);
+      }
+      .planner .context {
+        color: var(--teal);
+        font-weight: 600;
+        margin-top: 7px;
+      }
+      .planner [readonly] {
+        background: #f4f8f6;
+        margin-bottom: 14px;
+      }
+      .planner [data-close] {
+        border: 0;
+        background: none;
+        color: var(--muted);
+      }
+      .planner [data-copy] {
+        background: var(--teal);
+        color: white;
+        min-height: 40px;
+        padding: 6px 19px;
+      }
+      .planner [data-info],
+      .planner .privacy {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 7px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <a href="./" class="brand"
+          ><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <path
+              fill="#007965"
+              d="M2 32L13 4H21L10 32ZM16 32L27 4H35L24 32Z"
+            />
+            <path fill="#f5b846" d="M2 14H27L24 22H2Z" /></svg
+          >Hanner</a
+        >
+        <span>Mathematics Library</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="message" id="notice" role="status">
+        Loading the bookshelf…
+      </div>
+      <div class="layout" hidden>
+        <aside>
+          <div class="section-title">
+            <h2>Bookshelf</h2>
+            <span id="count"></span>
+          </div>
+          <nav aria-label="Books"></nav>
+        </aside>
+        <article>
+          <h1></h1>
+          <p id="subtitle"></p>
+          <div class="section-title">
+            <div>
+              <h2>Chapters</h2>
+              <div id="total" aria-live="polite"></div>
+            </div>
+            <label class="search">
+              <svg
+                aria-hidden="true"
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6" />
+              </svg>
+              <input
+                type="search"
+                aria-label="Search this book"
+                placeholder="Search by topic or PDF page"
+              />
+            </label>
+          </div>
+          <div class="list"></div>
+        </article>
+      </div>
+      <noscript
+        >Enable JavaScript to browse the library. Run npm start in the
+        repository and open http://127.0.0.1:4173/.</noscript
+      >
+    </main>
+    <script src="/planner.js"></script>
+    <script type="module">
+      const $ = (selector) => document.querySelector(selector)
+      const notice = $('#notice')
+      let books, current
+      function node(tag, className, text) {
+        const el = document.createElement(tag)
+        el.className = className
+        if (text != null) el.textContent = text
+        return el
+      }
+      const icons = {
+        arrow: 'M5 12H19M13 6L19 12L13 18',
+        activity: 'M4 19L12 4L20 19ZM12 4V19M9 16H12',
+      }
+      function link(url, label, className, glyph) {
+        const a = node('a', className, label)
+        a.href = url
+        a.insertAdjacentHTML(
+          'beforeend',
+          '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="' +
+            icons[glyph] +
+            '"/></svg>',
+        )
+        return a
+      }
+      function cover(night) {
+        const art = night
+          ? '<path d="M3 101H100M48 36V143M7 46Q48 153 89 46M8 137L86 65"/><circle fill="#f6bc4b" cx="48" cy="99.5" r="5"/>'
+          : '<path d="M13 118L75 118L75 49ZM65 118V108H75M13 118L92 88L75 49M26 103L92 88M26 103L75 118"/><circle cx="75" cy="49" r="5" fill="#f6bc4b"/>'
+        return (
+          '<svg class="cover" viewBox="0 0 100 138" aria-hidden="true"><rect width="100" height="138" fill="' +
+          (night ? '#234881' : '#007965') +
+          '"/><path d="M5 0V138" stroke="#102534" stroke-width="7" opacity=".18"/><path d="M17 16H57M17 23H39" stroke="white" stroke-width="3"/><g fill="none" stroke="' +
+          (night ? '#b3d1ff' : '#aff0d9') +
+          '" stroke-width="1.65">' +
+          art +
+          '</g><path d="M74 0H87V32L80.5 27L74 32Z" fill="#f6bc4b"/></svg>'
+        )
+      }
+      function planButton(chapter, topic) {
+        const target = topic
+          ? { ...chapter, folder: topic.folder + '@' + topic.pdf, topic }
+          : chapter
+        const plan = node('button', 'plan', 'Plan activity')
+        plan.type = 'button'
+        plan.setAttribute(
+          'aria-label',
+          'Plan activity for ' + (topic || chapter).title,
+        )
+        const status = window.planStatus(current, target)
+        if (status) plan.textContent += ' · ' + status
+        plan.onclick = () => window.planActivity(current, target, plan)
+        return plan
+      }
+      function pageLabel(pages) {
+        return node('span', 'pdf', 'PDF ' + pages)
+      }
+      function renderChapters() {
+        const q = $('input').value.trim().toLowerCase()
+        const list = $('.list')
+        list.replaceChildren()
+        let count = 0
+        for (const chapter of current.chapters) {
+          const pageNumber = /^\d+$/.test(q) ? Number(q) : null
+          const matches =
+            !q ||
+            (pageNumber
+              ? chapter.page === pageNumber
+              : chapter.title.toLowerCase().includes(q))
+          function includes(item) {
+            if (!pageNumber)
+              return (
+                item.title +
+                ' ' +
+                item.folder
+                  .slice(chapter.folder.length + 1)
+                  .replaceAll('-', ' ')
+              )
+                .toLowerCase()
+                .includes(q)
+            return String(item.pdf)
+              .split(',')
+              .some((range) => {
+                const [a, b = a] = range.trim().split(/[–-]/).map(Number)
+                return pageNumber >= a && pageNumber <= b
+              })
+          }
+          const topics = chapter.topics.filter(
+            (item) => matches || includes(item),
+          )
+          const activities = chapter.activities.filter(
+            (item) =>
+              matches ||
+              includes(item) ||
+              (!pageNumber &&
+                topics.some(
+                  (t) =>
+                    item.folder === t.folder ||
+                    item.folder.startsWith(t.folder + '/'),
+                )),
+          )
+          if (!matches && !activities.length && !topics.length) continue
+          const section = node('section', 'entry')
+          section.id = chapter.folder
+          const heading = node('div', 'chapter')
+          const title = node('h3')
+          const anchor = node('a', '', chapter.title)
+          anchor.href =
+            '?book=' +
+            encodeURIComponent(current.id) +
+            '#' +
+            encodeURIComponent(chapter.folder)
+          anchor.title = 'Link to this chapter'
+          title.append(anchor)
+          heading.append(title)
+          if (chapter.page && current.pdf)
+            heading.append(pageLabel(chapter.page))
+          heading.append(planButton(chapter))
+          section.append(heading)
+          // Fold large sets by their existing folder hierarchy without prescribing its depth.
+          function renderEntries(parent, items, depth) {
+            if (items.length > 5) {
+              const groups = Map.groupBy(
+                items,
+                (item) => item.folder.split('/')[depth],
+              )
+              for (const [name, group] of groups) {
+                if (!name) {
+                  for (const item of group)
+                    renderEntries(parent, [item], depth + 1)
+                  continue
+                }
+                const block = node('details', 'group')
+                block.open = !!q
+                block.append(
+                  node(
+                    'summary',
+                    '',
+                    name.replaceAll('-', ' ') + ' · ' + group.length,
+                  ),
+                )
+                parent.append(block)
+                renderEntries(block, group, depth + 1)
+              }
+              return
+            }
+            for (const item of items) {
+              const activity = link(item.url, item.title, 'activity', 'arrow')
+              const mark = link('', '', '', 'activity').firstElementChild
+              activity.prepend(mark)
+              activity.lastElementChild.before(
+                node('span', '', 'PDF ' + item.pdf),
+              )
+              parent.append(activity)
+              count++
+            }
+          }
+          renderEntries(section, activities, chapter.folder.split('/').length)
+          if (!chapter.activities.length)
+            section.append(node('p', 'empty', 'No activities yet'))
+          if (topics.length) {
+            const details = node('details')
+            details.open = !!q
+            details.append(
+              node(
+                'summary',
+                '',
+                topics.length === 1
+                  ? '1 workbook topic'
+                  : topics.length + ' workbook topics',
+              ),
+            )
+            for (const topic of topics) {
+              const row = node('div', 'topic')
+              row.append(
+                node('span', '', topic.title),
+                pageLabel(topic.pdf),
+                planButton(chapter, topic),
+              )
+              details.append(row)
+            }
+            section.append(details)
+          }
+          list.append(section)
+        }
+        $('#total').textContent =
+          count + (count === 1 ? ' activity' : ' activities')
+        if (!list.children.length)
+          list.append(
+            node(
+              'p',
+              'entry',
+              'No matches in this book. Try a different term.',
+            ),
+          )
+      }
+      function selectBook() {
+        const id = new URL(location.href).searchParams.get('book')
+        current = books.find((book) => book.id === id) || books[0]
+        document.title = current.title + ' · Hanner'
+        $('nav').replaceChildren()
+        books.forEach((book, i) => {
+          const night =
+            book.id === 'cambridge' || (book.id !== 'g8' && i % 2 === 1)
+          const a = node('a', 'book')
+          a.href = '?book=' + encodeURIComponent(book.id)
+          a.dataset.theme = night ? 'night' : 'green'
+          if (book === current) a.setAttribute('aria-current', 'page')
+          a.innerHTML = cover(night)
+          const copy = node('span', '')
+          copy.append(
+            node('strong', '', book.title),
+            node('small', '', book.subtitle),
+            node('small', '', book.pages + ' pages'),
+          )
+          a.append(copy)
+          $('nav').append(a)
+        })
+        $('h1').textContent = current.title
+        $('#subtitle').textContent = [
+          current.subtitle,
+          current.pages + ' pages',
+        ]
+          .filter(Boolean)
+          .join(' · ')
+        $('input').value = ''
+        renderChapters()
+      }
+      async function load() {
+        if (location.protocol === 'file:') {
+          notice.innerHTML =
+            '<h1>Start the library locally</h1><p>Open a terminal in the repository folder and run <code>npm start</code>.</p><p>Then visit <a href="http://127.0.0.1:4173/">http://127.0.0.1:4173/</a> to browse the books.</p>'
+          return
+        }
+        try {
+          const response = await fetch('/api/library')
+          if (!response.ok) throw new Error('Library unavailable')
+          const data = await response.json()
+          books = data.books
+          if (data.warnings?.length)
+            notice.textContent = data.warnings.join(' ')
+          if (!books.length) {
+            if (!data.warnings?.length)
+              notice.textContent = 'No books are available yet.'
+            return
+          }
+          $('#count').textContent =
+            books.length + (books.length === 1 ? ' book' : ' books')
+          $('input').oninput = renderChapters
+          selectBook()
+          notice.hidden = !data.warnings?.length
+          $('.layout').hidden = false
+          if (location.hash)
+            document
+              .getElementById(decodeURIComponent(location.hash.slice(1)))
+              ?.scrollIntoView()
+        } catch {
+          notice.innerHTML =
+            '<h1>Library unavailable</h1><p>Check that <code>npm start</code> is running in the repository folder.</p><a href="">Try again</a>'
+        }
+      }
+      load()
+    </script>
+  </body>
+</html>

@@ -1,5 +1,4 @@
 import { createReader } from './reader.js'
-import { lessons } from './catalog.js'
 const $ = (s) => document.querySelector(s)
 const icons = {
   book: 'M3 4Q8 3 12 6Q16 3 21 4V19Q16 18 12 21Q8 18 3 19ZM12 6V21',
@@ -28,22 +27,26 @@ function save(k, v) {
     localStorage.setItem('hanner.v1.' + k, v)
   } catch {}
 }
-export default function start(mounts, pages) {
+export default function start(mounts, pages, lessons, single) {
+  const hosted = location.pathname.startsWith('/books/g8/')
+  const home = single && hosted ? '/?book=g8' : '#' + lessons[0].id
   const done = new Set(
     lessons.filter((l) => read(l.id) === 'yes').map((l) => l.id),
   )
   let cleanup, i, active, setPage
   $('#app').innerHTML = `
     <header class="mast"><div class="rail">
-      <a href="#expansion" class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#007965" d="M2 32L13 4H21L10 32ZM16 32L27 4H35L24 32Z"/><path fill="#f5b846" d="M2 14H27L24 22H2Z"/></svg>Hanner</a>
+      <a href="${home}" class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#007965" d="M2 32L13 4H21L10 32ZM16 32L27 4H35L24 32Z"/><path fill="#f5b846" d="M2 14H27L24 22H2Z"/></svg>Hanner</a>
       <span class="bookname">Mathematics Lab</span>
       <div class="chapterIndex"></div>
+      ${hosted?'<a class="shelf-link" href="/?book=g8">← All books</a>':''}
     </div></header>
-    <div class="layout">
-      <aside><div class="contents"><b>Contents</b><span id="tally"></span></div><div id="meter"></div><nav aria-label="Lessons"></nav></aside>
+    <div class="layout${single ? ' single' : ''}">
+      ${single ? '' : '<aside><div class="contents"><b>Contents</b><span id="tally"></span></div><div id="meter"></div><nav aria-label="Lessons"></nav></aside>'}
       <main></main>
     </div>`
   function progress() {
+    if (single) return
     $('#tally').textContent = done.size + ' / ' + lessons.length
     $('#meter').innerHTML = lessons
       .map((l) => '<i class="' + (done.has(l.id) ? 'filled' : '') + '"></i>')
@@ -78,7 +81,7 @@ export default function start(mounts, pages) {
     active = lessons[i]
     document.title = active.label + ' · Hanner'
     $('.chapterIndex').textContent =
-      'Activity ' + (i + 1) + ' of ' + lessons.length
+      single ? active.chapter : 'Activity ' + (i + 1) + ' of ' + lessons.length
     progress()
     $('main').innerHTML = `
       <div class="byline"><span>${active.ref.startsWith('Ch.') ? '' : '§ '}${active.ref}</span> ${active.activity}</div>
@@ -97,9 +100,10 @@ export default function start(mounts, pages) {
           <div class="page-window" tabindex="0"><img alt=""></div>
           <div class="reader-foot"><div class="page-tabs"></div><span class="page-title"></span></div>
         </section>
-      </div>
+      </div>`
+    if (!single) $('main').insertAdjacentHTML('beforeend', `
       <footer>${i ? '<a href="#' + lessons[i - 1].id + '">' + icon('left') + 'Previous</a>' : '<span></span>'}
-      <a href="#${lessons[(i + 1) % lessons.length].id}">${i === lessons.length - 1 ? 'Back to first lesson' : 'Next lesson'}${icon('right')}</a></footer>`
+      <a href="#${lessons[(i + 1) % lessons.length].id}">${i === lessons.length - 1 ? 'Back to first lesson' : 'Next lesson'}${icon('right')}</a></footer>`)
     setPage = createReader(pages, active, $('main'))
     mount()
     const buttons = $('#quiz').querySelectorAll('.option')
@@ -140,6 +144,6 @@ export default function start(mounts, pages) {
     if (e.key === 'Escape' && !$('#reader').hidden)
       $('#reader [data-close]').click()
   })
-  window.addEventListener('hashchange', render)
+  if (!single) window.addEventListener('hashchange', render)
   render()
 }

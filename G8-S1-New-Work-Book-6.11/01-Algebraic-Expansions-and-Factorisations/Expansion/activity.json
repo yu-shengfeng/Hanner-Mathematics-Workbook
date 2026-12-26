@@ -1,0 +1,35 @@
+{
+  "id": "expansion",
+  "title": "Expansion of (a + b)(c + d)",
+  "entry": "index.html",
+  "pdf": "96, 97",
+  "order": 10,
+  "lab": {
+    "chapter": "Algebraic Expansions and Factorisations",
+    "ref": "1.1.2",
+    "activity": "Activity · Example 6(a)",
+    "pages": [
+      [
+        96,
+        97,
+        "WXYZ area model"
+      ],
+      [
+        97,
+        98,
+        "Example 6(a)"
+      ]
+    ],
+    "label": "Expanding brackets",
+    "goal": "Why do two pairs of terms give four products? Find the area of WXYZ in two ways.",
+    "quiz": "In (p + 2)(p + 5), which terms combine to give 7p?",
+    "options": [
+      "p² and 10",
+      "5p and 2p",
+      "2p and 10"
+    ],
+    "answer": 1,
+    "hint": "Only terms with the same power of p can be combined.",
+    "why": "p × 5 and 2 × p give 5p + 2p. The full result is p² + 7p + 10."
+  }
+}

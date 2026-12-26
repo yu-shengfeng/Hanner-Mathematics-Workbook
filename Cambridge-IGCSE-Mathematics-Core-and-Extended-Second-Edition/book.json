@@ -1,0 +1,129 @@
+{
+  "id": "cambridge",
+  "title": "Cambridge IGCSE Mathematics",
+  "subtitle": "Core and Extended · Second edition · 6 units",
+  "pages": 714,
+  "pdf": "reference/Cambridge-IGCSE-Mathematics-Core-and-Extended-Second-Edition.pdf",
+  "chapters": [
+    {
+      "folder": "Unit-01/01-Reviewing-number-concepts",
+      "title": "Unit 1 · 01 Reviewing number concepts",
+      "page": 11
+    },
+    {
+      "folder": "Unit-01/02-Making-sense-of-algebra",
+      "title": "Unit 1 · 02 Making sense of algebra",
+      "page": 33
+    },
+    {
+      "folder": "Unit-01/03-Lines-angles-and-shapes",
+      "title": "Unit 1 · 03 Lines, angles and shapes",
+      "page": 55
+    },
+    {
+      "folder": "Unit-01/04-Collecting-organising-and-displaying-data",
+      "title": "Unit 1 · 04 Collecting, organising and displaying data",
+      "page": 81
+    },
+    {
+      "folder": "Unit-02/05-Fractions-and-standard-form",
+      "title": "Unit 2 · 05 Fractions and standard form",
+      "page": 111
+    },
+    {
+      "folder": "Unit-02/06-Equations-and-rearranging-formulae",
+      "title": "Unit 2 · 06 Equations and rearranging formulae",
+      "page": 133
+    },
+    {
+      "folder": "Unit-02/07-Perimeter-area-and-volume",
+      "title": "Unit 2 · 07 Perimeter, area and volume",
+      "page": 143
+    },
+    {
+      "folder": "Unit-02/08-Introduction-to-probability",
+      "title": "Unit 2 · 08 Introduction to probability",
+      "page": 170
+    },
+    {
+      "folder": "Unit-03/09-Sequences-and-sets",
+      "title": "Unit 3 · 09 Sequences and sets",
+      "page": 183
+    },
+    {
+      "folder": "Unit-03/10-Straight-lines-and-quadratic-equations",
+      "title": "Unit 3 · 10 Straight lines and quadratic equations",
+      "page": 208
+    },
+    {
+      "folder": "Unit-03/11-Pythagoras-theorem-and-similar-shapes",
+      "title": "Unit 3 · 11 Pythagoras’ theorem and similar shapes",
+      "page": 236
+    },
+    {
+      "folder": "Unit-03/12-Averages-and-measures-of-spread",
+      "title": "Unit 3 · 12 Averages and measures of spread",
+      "page": 263
+    },
+    {
+      "folder": "Unit-04/13-Understanding-measurement",
+      "title": "Unit 4 · 13 Understanding measurement",
+      "page": 291
+    },
+    {
+      "folder": "Unit-04/14-Further-solving-of-equations-and-inequalities",
+      "title": "Unit 4 · 14 Further solving of equations and inequalities",
+      "page": 311
+    },
+    {
+      "folder": "Unit-04/15-Scale-drawings-bearings-and-trigonometry",
+      "title": "Unit 4 · 15 Scale drawings, bearings and trigonometry",
+      "page": 345
+    },
+    {
+      "folder": "Unit-04/16-Scatter-diagrams-and-correlation",
+      "title": "Unit 4 · 16 Scatter diagrams and correlation",
+      "page": 393
+    },
+    {
+      "folder": "Unit-05/17-Managing-money",
+      "title": "Unit 5 · 17 Managing money",
+      "page": 404
+    },
+    {
+      "folder": "Unit-05/18-Curved-graphs",
+      "title": "Unit 5 · 18 Curved graphs",
+      "page": 425
+    },
+    {
+      "folder": "Unit-05/19-Symmetry",
+      "title": "Unit 5 · 19 Symmetry",
+      "page": 469
+    },
+    {
+      "folder": "Unit-05/20-Histograms-and-frequency-distribution-diagrams",
+      "title": "Unit 5 · 20 Histograms and frequency distribution diagrams",
+      "page": 493
+    },
+    {
+      "folder": "Unit-06/21-Ratio-rate-and-proportion",
+      "title": "Unit 6 · 21 Ratio, rate and proportion",
+      "page": 516
+    },
+    {
+      "folder": "Unit-06/22-More-equations-formulae-and-functions",
+      "title": "Unit 6 · 22 More equations, formulae and functions",
+      "page": 546
+    },
+    {
+      "folder": "Unit-06/23-Vectors-and-transformations",
+      "title": "Unit 6 · 23 Vectors and transformations",
+      "page": 566
+    },
+    {
+      "folder": "Unit-06/24-Probability-using-tree-diagrams-and-Venn-diagrams",
+      "title": "Unit 6 · 24 Probability using tree diagrams and Venn diagrams",
+      "page": 605
+    }
+  ]
+}

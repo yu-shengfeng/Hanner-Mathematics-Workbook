@@ -2,7 +2,17 @@
 
 **Skills used** · `pdf` for source pages and pagination, `frontend-skill` for the desktop layout, and `playwright` for browser checks. The 3D scene uses Three.js. The other activities use SVG and JavaScript. The standalone file needs no plugins.
 
-**[Download the six interactive samples](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/raw/refs/heads/main/G8-S1-New-Work-Book-6.11/index.html)** and open the saved HTML file in a desktop browser. For a first experiment, open **Pythagoras’ theorem**, choose **Try puzzle**, then **View original page**. Move the five pieces while comparing them with the drawing on printed page 95.
+## Start here
+
+Double-click [Open-Library.command](Open-Library.command) on a Mac or run `npm start` once from the repository root with Node.js 22 or later. Open the [local bookshelf](http://127.0.0.1:4173/) in a desktop browser. No package installation is needed to browse the checked-in library. Keep the server running while you use it.
+
+1. Pick a book. Search a chapter title, section number, topic or PDF page. Click a chapter title to bookmark that chapter.
+2. Open an activity or expand **workbook topics**. The directory shows page numbers. Open the original inside the activity for a side-by-side comparison. PDF page 1 is the cover.
+3. Use **Plan activity** on a chapter or topic to prepare a request. Choose a delivery preference, copy the request and paste it into your conversation. See [the parent guide](PARENT-GUIDE.md) for examples and review steps.
+
+**Try the two different approaches in [Chapter 3](http://127.0.0.1:4173/?book=g8#03-Pythagoras-Theorem-and-Trigonometry).** Rearrange the five pieces in Pythagoras’ theorem, then rotate the tower in Angles of elevation and depression. Use **View original page** to compare each step with the workbook.
+
+For a self-contained copy of just the samples, **[download the offline lab](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/raw/refs/heads/main/G8-S1-New-Work-Book-6.11/index.html)** and open the saved file. The full searchable shelf runs locally. GitHub hosts the repository.
 
 ## Books
 
@@ -13,44 +23,79 @@
 
 To keep both complete books locally, download the repository ZIP and extract it. The standalone lab includes the original pages for its six activities. The complete books live separately in their own folders.
 
-## Where things go
+## How the library is organised
 
-Each top-level content directory is one book and edition. Chapter numbers only have meaning inside that book. Follow the printed unit and chapter hierarchy where it exists.
+The root holds the shared entrance. Every book and edition has its own top-level folder. The directory inside follows that book’s units, chapters and topics. Empty folders contain a zero-byte `.gitkeep`. They reserve space for future requests.
 
 ```text
+Open-Library.command           Mac launcher
+server.mjs                     Read-only local server and /api/library
+index.html                     Searchable book and chapter directory
+planner.js                     Private requests and review stages
 <Book-title-and-edition>/
-  README.md                     Scope, source edition and page map
-  reference/
-    <book-title>.pdf            Complete original book
-    pages/<PDF-number>.jpg      Reference pages for active lessons
+  book.json                    Edition, source PDF and ordered chapter folders
+  README.md                    Edition notes and page map
+  reference/<book>.pdf         Complete original
   <unit-if-present>/
     <chapter-number-and-title>/
-      <topic>/
-        .gitkeep                Empty reservation
-        OR
-        lesson.js               Interactive source
-        index.html              Generated shortcut
-  docs/                         Topic maps and page notes
-  shared/                       Catalogue, navigation, page viewer and styles
-  scripts/                      Source page rendering tools
-  tests/                        Checks for the book
-  build.mjs                     Offline build for this book
-  index.html                    Generated desktop lab for this book
+      <topic>/                 Optional grouping by subject
+        <exercise>/<question>/ Optional grouping by problem
+          <approach>/          One independently managed explanation
+            activity.json      Local title, PDF reference and entry point
+            index.html         Example entry point
 ```
 
-A reference-only book needs just its PDF, map and reserved chapters. Git tracks empty folders through a zero-byte `.gitkeep`. Only entries in the book’s catalogue appear in the student interface. Keep any work in progress outside the catalogue until it is ready to review.
+The shelf reads the book files on refresh. Each activity opens in its own page. It can have its own layout, teaching approach, framework, build tools and skills. A short explanation, a movie, a simulation and an app with its own server can all share a chapter. Only the source reference and the way to open it belong in the directory.
 
-## Add one activity
+## Register a new activity
 
-1. Choose the book, edition, source pages and one question the learner should be able to answer. Find the reserved folder in its map. For example, the tangent ratio belongs in [3.3.1-Tangent-Ratio](G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/).
-2. Implement `lesson.js` in that folder and remove its placeholder. Use [an existing lesson](G8-S1-New-Work-Book-6.11/04-Coordinate-Geometry/Straight-Lines/lesson.js) as a guide. The default export receives `{ stage, controls, setPage }` and can return a cleanup function. Keep the diagram, controls and feedback in English. Prefer a prediction and a visible consequence over copying a static illustration.
-3. Add an entry to the book’s [catalogue](G8-S1-New-Work-Book-6.11/shared/catalog.js). Keep the ID stable and unique. Set the folder relative to the book. Include the source section, a question, answer options, a zero-based correct answer, a useful hint and the explanation.
-4. List source pages as `[PDF position, printed page, short heading]` in `pages`. The first page opens by default. Call `setPage(pdfPosition)` when a step changes the reference. Use the [page rendering instructions](G8-S1-New-Work-Book-6.11/README.md#render-source-pages). Check the displayed page against the original before sharing.
-5. Update the topic map, build, test and inspect the desktop lab offline. Check the original page button, formulae, reset, wrong answer, correct answer and keyboard controls. Commit the generated HTML alongside its sources. Do not hand-edit the generated files.
+**One folder is one independently openable piece of work.** It may explain an entire concept or just one step of one question. Use only the levels that make sense. A chapter can contain both larger projects and individual questions. Existing chapters need no edits to `book.json`, shared code or global lists when another activity arrives.
 
-## Add another book
+For example, two people could try different explanations of one problem in [§3.3.1](G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/). The following folders illustrate a possible future request.
 
-Create a sibling folder named for the book and edition. Record its title, source PDF, page numbering and actual chapter headings in its README. Reserve the requested sections and add the book to the table above. Keep separate editions in separate folders, since a page reference may no longer identify the same exercise. Before adding its first activity, set up that book’s catalogue and build entry, adapt the shortcut depth for any unit folders, and register the book in the root npm scripts. The current build targets the G8 workbook only.
+```text
+3.3.1-Tangent-Ratio/
+  Exercise-3C/
+    Question-01/
+      Diagram/
+        activity.json
+        index.html
+        sketch.js
+      Walkthrough/
+        activity.json
+        dist/
+          index.html
+          assets/
+```
+
+1. Check the question against the original PDF. Record the printed reference in the explanation. Give each agent a separate project folder so changes can be reviewed, reverted or published independently.
+2. Put a small `activity.json` next to that project. An example for a comparison on PDF 235 follows.
+
+```json
+{
+  "title": "Compare three similar triangles",
+  "pdf": "235",
+  "entry": "index.html"
+}
+```
+
+3. Use one-based PDF positions such as `"235"`, `"235–236"` or `"17, 18, 21"`. The entry is relative to this file. It can point to a built page such as `dist/index.html`, a video or an HTTP(S) URL for a separately running app. Keep local assets inside the entry file’s directory and use relative URLs. Document any custom build or launch commands in that project. The shelf does not execute project scripts.
+4. Refresh the shelf. The server finds these files recursively within registered chapters, even below other activities. It skips hidden directories, dependencies and caches. Add an optional stable `id` unique within this book for a short URL like `/books/g8/activity/tangent-comparison/`. Otherwise the path identifies the entry. Optional numeric `order` controls sorting. Large groups fold by folder. If an entry is incomplete the shelf flags it and keeps the others available.
+5. Test the entry, maths, original-page control and any applicable interactions on desktop. The local workbook link for page 235 is `/books/g8/source.pdf#page=235`. Keep files in progress unregistered until ready for preview. For a new independent project, commit its own folder. The source map describes the book and the initial samples. The live shelf tracks additions automatically.
+
+See [AGENTS.md](AGENTS.md) for working in parallel. A parent can request a new approach without replacing an approved one. Keep the optional parent notes, learner data and review comments out of the public repository.
+
+### The six samples
+
+Each sample has its own `activity.json`, source and self-contained HTML. Open [the proof](http://127.0.0.1:4173/books/g8/activity/pythagoras/) or [the tower](http://127.0.0.1:4173/books/g8/activity/elevation/) independently. The optional combined offline download is an export of these examples. Other activities can use completely different designs and tools.
+
+The workbook’s [book.json](G8-S1-New-Work-Book-6.11/book.json) uses `topicMaps` to reuse the tables in [docs](G8-S1-New-Work-Book-6.11/docs/) for 88 searchable references, including unbuilt topics. Only the six sample projects use the optional `lab` metadata and [sample build instructions](G8-S1-New-Work-Book-6.11/README.md#extend-the-offline-lab).
+
+## Add a book
+
+Create a sibling directory named after the book and edition. Preserve the complete PDF under `reference/` and document its pagination. Use [the Cambridge manifest](Cambridge-IGCSE-Mathematics-Core-and-Extended-Second-Edition/book.json) as a minimal example. Give the book a unique `id`, `title`, `pages`, relative `pdf` path and ordered `chapters`. Each chapter has a relative `folder`, `title` and opening PDF `page`. Use lowercase letters, digits, hyphens or underscores for IDs. Unit folders can be part of the chapter path.
+
+Optionally add `topics` to a chapter, with a `title`, book-relative `folder` and `pdf` range per topic. Keep IDs and paths stable for bookmarks and local drafts. Refresh and check the new book on the shelf. Update the books table above when publishing. A new book needs no separate server or build step for the directory.
 
 ## Working locally or publishing
 
@@ -58,7 +103,7 @@ For a new request, establish the book, the target section, the learner’s goal 
 
 | Choice | What the maintainer does |
 | --- | --- |
-| Local preview | Build and share the local HTML path. Leave changes uncommitted. |
+| Local preview | Share the local shelf link. Leave changes uncommitted. |
 | Local Git | Review the file list and commit just the agreed changes. Leave the remote untouched. |
 | GitHub | Verify the destination, branch and visibility. Push the agreed commit and verify the remote revision. Use a review branch if requested. |
 
@@ -66,7 +111,7 @@ This repository is public. Confirm permission for new books, scans and other thi
 
 ## Build and check
 
-With Node.js 22 and npm, run these commands from the repository root.
+Run `npm test` to check the directory and workbook. To rebuild the optional G8 offline lab, run these commands at the root with Node.js 22 and npm. Commit generated files with their sources.
 
 ```sh
 npm ci

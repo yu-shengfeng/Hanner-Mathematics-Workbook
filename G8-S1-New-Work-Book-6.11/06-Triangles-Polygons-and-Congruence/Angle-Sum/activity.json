@@ -1,0 +1,35 @@
+{
+  "id": "triangle",
+  "title": "Angles of a triangle",
+  "entry": "index.html",
+  "pdf": "25, 26",
+  "order": 60,
+  "lab": {
+    "chapter": "Triangles, Polygons and Congruence",
+    "ref": "6.2.2",
+    "activity": "Angle sum · Cut and rearrange",
+    "pages": [
+      [
+        26,
+        27,
+        "Drag a vertex"
+      ],
+      [
+        25,
+        26,
+        "Rearrange the corners"
+      ]
+    ],
+    "label": "Triangle angle sum",
+    "goal": "Can you make one angle larger without changing the sum? Drag a corner, then bring the angles together.",
+    "quiz": "What stays the same when you reshape triangle ABC?",
+    "options": [
+      "The sum of all three angles",
+      "The length of AB",
+      "The size of ∠CAB"
+    ],
+    "answer": 0,
+    "hint": "Try making one angle larger than 90°. Watch the other two.",
+    "why": "The three interior angles always make a straight angle of 180°."
+  }
+}

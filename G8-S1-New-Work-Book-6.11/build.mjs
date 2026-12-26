@@ -1,50 +1,75 @@
 import { build } from 'esbuild'
 import { readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { lessons } from './shared/catalog.js'
-const pages = {}
-let code = 'import start from "./shared/app.js";\n'
-for (const [i, lesson] of lessons.entries()) {
-  for (const [pdf] of lesson.pages) {
-    const bytes = await readFile('reference/pages/' + pdf + '.jpg')
-    pages[pdf] = bytes.toString('base64')
+
+const root = fileURLToPath(new URL('./', import.meta.url))
+const source = (path) => readFile(join(root, path), 'utf8')
+const css = await source('shared/style.css')
+
+async function buildPage(selection, output, single) {
+  const pages = {}
+  const imports = ['import start from "./shared/app.js"']
+  for (const [i, lesson] of selection.entries()) {
+    for (const [pdf] of lesson.pages) {
+      if (!Number.isInteger(pdf) || pdf < 1)
+        throw new Error('Invalid page for ' + lesson.id)
+      pages[pdf] ??= (
+        await readFile(join(root, 'reference/pages', pdf + '.jpg'))
+      ).toString('base64')
+    }
+    const path = './' + lesson.folder + '/lesson.js'
+    imports.push('import L' + i + ' from ' + JSON.stringify(path))
   }
-  const path = './' + lesson.folder + '/lesson.js'
-  code += 'import L' + i + ' from "' + path + '";\n'
-  await writeFile(
-    lesson.folder + '/index.html',
-    '<!doctype html><meta charset="utf-8"><title>' +
-      lesson.title +
-      '</title><meta http-equiv="refresh" content="0;url=../../index.html#' +
-      lesson.id +
-      '"><a href="../../index.html#' +
-      lesson.id +
-      '">' +
-      lesson.title +
-      '</a>\n',
+  const mounts = selection.map((_, i) => 'L' + i).join(',')
+  const code =
+    imports.join(';\n') +
+    ';\nstart([' +
+    mounts +
+    '],' +
+    JSON.stringify(pages) +
+    ',' +
+    JSON.stringify(selection) +
+    ',' +
+    single +
+    ');'
+  const bundle = await build({
+    stdin: { contents: code, resolveDir: root },
+    bundle: true,
+    minify: true,
+    write: false,
+    metafile: true,
+    legalComments: 'inline',
+    target: 'es2020',
+  })
+  const usesThree = Object.keys(bundle.metafile.inputs).some((name) =>
+    name.includes('node_modules/three/'),
   )
+  const license = usesThree
+    ? '<!--' + (await source('THREE-LICENSE.txt')) + '-->'
+    : ''
+  const html =
+    '<!doctype html>\n<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Hanner · Mathematics Lab</title>' +
+    license +
+    '\n<style>' +
+    css +
+    '</style><body><div id="app"></div><script>' +
+    bundle.outputFiles[0].text.replaceAll('</script', '<\\/script') +
+    '</script></body></html>'
+  await writeFile(join(root, output), html)
 }
-code +=
-  'start([' +
-  lessons.map((_, i) => 'L' + i).join(',') +
-  '],' +
-  JSON.stringify(pages) +
-  ');'
-const bundle = await build({
-  stdin: { contents: code, resolveDir: process.cwd() },
-  bundle: true,
-  minify: true,
-  write: false,
-  legalComments: 'inline',
-  target: 'es2020',
-})
-const css = await readFile('shared/style.css', 'utf8')
-const license = await readFile('THREE-LICENSE.txt', 'utf8')
-const html =
-  '<!doctype html>\n<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Hanner · Mathematics Lab</title><!--' +
-  license +
-  '-->\n<style>' +
-  css +
-  '</style><body><div id="app"></div><script>' +
-  bundle.outputFiles[0].text.replaceAll('</script', '<\\/script') +
-  '</script></body></html>'
-await writeFile('index.html', html)
+
+const id = process.argv[2]
+const selected =
+  id === undefined ? lessons : lessons.filter((lesson) => lesson.id === id)
+if (!selected.length)
+  throw new Error(
+    id === undefined
+      ? 'No lab activities found'
+      : 'Unknown lab activity: ' + id,
+  )
+for (const lesson of selected) {
+  await buildPage([lesson], lesson.folder + '/index.html', true)
+}
+if (id === undefined) await buildPage(lessons, 'index.html', false)
