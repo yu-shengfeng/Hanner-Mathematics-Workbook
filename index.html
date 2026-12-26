@@ -30,12 +30,10 @@
       p {
         margin: 0;
       }
-      button,
       input {
         font: inherit;
         color: inherit;
       }
-      button,
       a {
         cursor: pointer;
         transition:
@@ -168,20 +166,6 @@
       .chapter h3 {
         flex: 1 1 190px;
       }
-      .plan {
-        background: #e3f1e9;
-        border: 1px solid #bfdccf;
-        border-radius: 8px;
-        color: #005846;
-        padding: 6px 11px;
-        font-size: 14px;
-        font-weight: 600;
-        white-space: nowrap;
-      }
-      .plan:hover {
-        color: white;
-        background: #007965;
-      }
       h1 {
         font:
           normal clamp(30px, 3vw, 44px) / 1.16 Georgia,
@@ -275,7 +259,7 @@
       }
       .topic {
         display: grid;
-        grid-template-columns: 1fr 120px auto;
+        grid-template-columns: 1fr auto;
         align-items: center;
         gap: 12px;
         border-top: 1px solid var(--line);
@@ -283,14 +267,6 @@
       }
       .topic:first-of-type {
         margin-top: 9px;
-      }
-      .topic .plan {
-        font-size: 13px;
-        padding: 4px 9px;
-        background: white;
-      }
-      .topic .plan:hover {
-        background: var(--teal);
       }
       .entry:target {
         background: #eef6ef;
@@ -326,77 +302,6 @@
       }
       body {
         min-width: 1100px;
-      }
-      .planner {
-        width: 720px;
-        padding: 26px 32px;
-        border: 1px solid #cad9d2;
-        border-radius: 16px;
-        color: var(--ink);
-        background: #fff;
-      }
-      .planner::backdrop {
-        background: #10253470;
-      }
-      .plan-title,
-      .fields {
-        display: flex;
-        gap: 16px;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .planner label {
-        display: block;
-        flex: 1;
-        margin: 12px 0 0;
-        font-weight: 600;
-        font-size: 14px;
-      }
-      .planner input,
-      .planner textarea,
-      .planner select {
-        display: block;
-        border: 1px solid #bacdc6;
-        border-radius: 8px;
-        color: var(--ink);
-        width: 100%;
-        padding: 8px 10px;
-        font-family: inherit;
-        font-weight: 400;
-        font-size: 14px;
-        line-height: 1.45;
-        margin-top: 4px;
-        resize: vertical;
-      }
-      .planner input:focus,
-      .planner textarea:focus {
-        border-color: var(--teal);
-      }
-      .planner .context {
-        color: var(--teal);
-        font-weight: 600;
-        margin-top: 7px;
-      }
-      .planner [readonly] {
-        background: #f4f8f6;
-        margin-bottom: 14px;
-      }
-      .planner [data-close] {
-        border: 0;
-        background: none;
-        color: var(--muted);
-      }
-      .planner [data-copy] {
-        background: var(--teal);
-        color: white;
-        min-height: 40px;
-        padding: 6px 19px;
-      }
-      .planner [data-info],
-      .planner .privacy {
-        font-size: 13px;
-        color: var(--muted);
-        margin-top: 7px;
       }
       .archive {
         display: block;
@@ -486,11 +391,10 @@
         repository and open http://127.0.0.1:4173/.</noscript
       >
     </main>
-    <script src="/planner.js"></script>
     <script type="module">
       const $ = (selector) => document.querySelector(selector)
       const notice = $('#notice')
-      let books, current
+      let books, current, searchBook
       function node(tag, className, text) {
         const el = document.createElement(tag)
         el.className = className
@@ -526,21 +430,6 @@
           '</g><path d="M74 0H87V32L80.5 27L74 32Z" fill="#f6bc4b"/></svg>'
         )
       }
-      function planButton(chapter, topic) {
-        const target = topic
-          ? { ...chapter, folder: topic.folder + '@' + topic.pdf, topic }
-          : chapter
-        const plan = node('button', 'plan', 'Plan activity')
-        plan.type = 'button'
-        plan.setAttribute(
-          'aria-label',
-          'Plan activity for ' + (topic || chapter).title,
-        )
-        const status = window.planStatus(current, target)
-        if (status) plan.textContent += ' · ' + status
-        plan.onclick = () => window.planActivity(current, target, plan)
-        return plan
-      }
       function pageLabel(pages) {
         return node('span', 'pdf', 'PDF ' + pages)
       }
@@ -549,49 +438,11 @@
         const list = $('.list')
         list.replaceChildren()
         let count = 0
-        for (const chapter of current.chapters) {
-          const pageNumber =
-            !current.collection && /^\d+$/.test(q) ? Number(q) : null
-          const matches =
-            !q ||
-            (pageNumber
-              ? chapter.page === pageNumber
-              : chapter.title.toLowerCase().includes(q))
-          function includes(item) {
-            if (!pageNumber)
-              return (
-                [item.title, item.source, item.note, item.provenance]
-                  .filter(Boolean)
-                  .join(' ') +
-                ' ' +
-                item.folder
-                  .slice(chapter.folder.length + 1)
-                  .replaceAll('-', ' ')
-              )
-                .toLowerCase()
-                .includes(q)
-            return String(item.pdf)
-              .split(',')
-              .some((range) => {
-                const [a, b = a] = range.trim().split(/[–-]/).map(Number)
-                return pageNumber >= a && pageNumber <= b
-              })
-          }
-          const topics = chapter.topics.filter(
-            (item) => matches || includes(item),
-          )
-          const activities = chapter.activities.filter(
-            (item) =>
-              matches ||
-              includes(item) ||
-              (!pageNumber &&
-                topics.some(
-                  (t) =>
-                    item.folder === t.folder ||
-                    item.folder.startsWith(t.folder + '/'),
-                )),
-          )
-          if (!matches && !activities.length && !topics.length) continue
+        const page =
+          !current.collection && /^\d+$/.test(q) ? Number(q) : undefined
+        const results = searchBook(current, { page, text: page ? '' : q })
+        for (const chapter of results) {
+          const { topics, activities } = chapter
           const section = node('section', 'entry')
           section.id = chapter.folder
           const heading = node('div', 'chapter')
@@ -607,7 +458,6 @@
           heading.append(title)
           if (chapter.page && current.pdf)
             heading.append(pageLabel(chapter.page))
-          if (!current.collection) heading.append(planButton(chapter))
           section.append(heading)
           // Fold large sets by their existing folder hierarchy without prescribing its depth.
           function renderEntries(parent, items, depth) {
@@ -663,7 +513,7 @@
             }
           }
           renderEntries(section, activities, chapter.folder.split('/').length)
-          if (!chapter.activities.length)
+          if (!chapter.hasActivities)
             section.append(
               node(
                 'p',
@@ -689,11 +539,7 @@
             )
             for (const topic of topics) {
               const row = node('div', 'topic')
-              row.append(
-                node('span', '', topic.title),
-                pageLabel(topic.pdf),
-                planButton(chapter, topic),
-              )
+              row.append(node('span', '', topic.title), pageLabel(topic.pdf))
               details.append(row)
             }
             section.append(details)
@@ -759,7 +605,11 @@
           return
         }
         try {
-          const response = await fetch('/api/library')
+          const [response, search] = await Promise.all([
+            fetch('/api/library'),
+            import('/search.mjs'),
+          ])
+          searchBook = search.searchBook
           if (!response.ok) throw new Error('Library unavailable')
           const data = await response.json()
           books = data.books

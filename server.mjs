@@ -318,11 +318,11 @@ export function shelf(root = libraryRoot) {
       }
       const url = new URL(req.url, 'http://127.0.0.1')
       const name = url.pathname
-      if (name === '/' || name === '/index.html' || name === '/planner.js')
+      if (name === '/' || name === '/index.html' || name === '/search.mjs')
         return await send(
           req,
           res,
-          path.join(root, name === '/planner.js' ? 'planner.js' : 'index.html'),
+          path.join(root, name === '/search.mjs' ? 'search.mjs' : 'index.html'),
         )
       if (!snapshot || name === '/api/library') snapshot = await library(root)
       const { books, entries, files, warnings } = snapshot

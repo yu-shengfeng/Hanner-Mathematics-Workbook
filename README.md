@@ -4,13 +4,20 @@
 
 **Already have a finished activity?** Give its creator or agent the [archive instructions](ARCHIVING.md) and [agent guide](AGENTS.md). Work made outside this repository can keep its original layout, tools and files. The [parent guide](PARENT-GUIDE.md#bring-in-finished-work) includes a request to copy.
 
-## Start here
+## Ask in any conversation
+
+Describe the question, chapter or difficulty directly to the agent. You can start in another project, continue an earlier chat or open a new one. If the agent needs the location, share [this repository](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook). The [parent guide](PARENT-GUIDE.md) gives examples.
+
+> In the G8 workbook, find the two samples in Chapter 3. Show me the tower, then suggest a second way to explain the angles. Leave the existing one intact.
+
+The agent looks up the source and existing work, then returns the relevant link or preview. The shelf is optional. A new conversation can pick up whatever is present in the checkout. A GitHub-only agent can see published versions. Private chat decisions stay in the original conversation unless shared again.
+
+## Browse the shelf
 
 Double-click [Open-Library.command](Open-Library.command) on a Mac or run `npm start` once from the repository root with Node.js 22 or later. Open the [local bookshelf](http://127.0.0.1:4173/) in a desktop browser. No package installation is needed to browse the checked-in library. Keep the server running while you use it.
 
 1. Pick a book. Search a chapter title, section number, topic or PDF page. Click a chapter title to bookmark that chapter.
 2. Open an activity or expand **workbook topics**. The directory shows page numbers. Open the original inside the activity for a side-by-side comparison. PDF page 1 is the cover.
-3. Use **Plan activity** on a chapter or topic to prepare a request. Choose a delivery preference, copy the request and paste it into your conversation. See [the parent guide](PARENT-GUIDE.md) for examples and review steps.
 
 **Try the two different approaches in [Chapter 3](http://127.0.0.1:4173/?book=g8#03-Pythagoras-Theorem-and-Trigonometry).** Rearrange the five pieces in Pythagoras’ theorem, then rotate the tower in Angles of elevation and depression. Use **View original page** to compare each step with the workbook.
 
@@ -44,7 +51,8 @@ The root holds the shared entrance. Every book and edition has its own top-level
 Open-Library.command           Mac launcher
 server.mjs                     Read-only local server and /api/library
 index.html                     Searchable book and chapter directory
-planner.js                     Browser-local requests and review stages
+find.mjs                       Agent lookup from a checkout without a server
+search.mjs                     Shared search for the shelf and lookup command
 check.mjs                      Read-only catalogue and registration checks
 Independent-Activities/        Originals and a local-only Inbox
 <Book-title-and-edition>/
@@ -61,6 +69,19 @@ Independent-Activities/        Originals and a local-only Inbox
 ```
 
 The shelf reads the book files on refresh. Each activity opens in its own page. It can have its own layout, teaching approach, framework, build tools and skills. A short explanation, a movie, a simulation and an app with its own server can all share a chapter. Only the source reference and the way to open it belong in the directory.
+
+## Find work from a new session
+
+Start with [AGENTS.md](AGENTS.md) and check the current working tree. The lookup runs with Node.js 22 from the repository root. It reads the same book and activity files as the shelf, without installing packages, starting a server or reading browser storage.
+
+```sh
+npm run --silent find -- --book g8 --chapter 3
+npm run --silent find -- --book g8 --page 236
+npm run --silent find -- --book g8 "Tangent ratio"
+npm run --silent find -- --book cambridge --chapter 15
+```
+
+Results include the book root, matching folders, known PDF references and any activity manifests and URLs. Paths are relative to the book root. Omit the book to search across editions. Check all matches when numbers repeat, as in the two G8 chapters numbered 2. A page lookup covers mapped ranges and chapter starts. Check the source PDF for exact exercises and unmapped pages. Inspect the actual activity and its Git history before revising it. Keep personal notes and chat logs out of this public repository.
 
 ## Register a new activity
 
@@ -110,7 +131,7 @@ The workbook’s [book.json](G8-S1-New-Work-Book-6.11/book.json) uses `topicMaps
 
 Create a sibling directory named after the book and edition. Preserve the complete PDF under `reference/` and document its pagination. Use [the Cambridge manifest](Cambridge-IGCSE-Mathematics-Core-and-Extended-Second-Edition/book.json) as a minimal example. Give the book a unique `id`, `title`, `pages`, relative `pdf` path and ordered `chapters`. Each chapter has a relative `folder`, `title` and opening PDF `page`. Use lowercase letters, digits, hyphens or underscores for IDs. Unit folders can be part of the chapter path.
 
-Optionally add `topics` to a chapter, with a `title`, book-relative `folder` and `pdf` range per topic. Keep IDs and paths stable for bookmarks and local drafts. Refresh and check the new book on the shelf. Update the books table above when publishing. A new book needs no separate server or build step for the directory.
+Optionally add `topics` to a chapter, with a `title`, book-relative `folder` and `pdf` range per topic. Keep IDs and paths stable for bookmarks and cross-project links. Refresh and check the new book on the shelf. Update the books table above when publishing. A new book needs no separate server or build step for the directory.
 
 ## Working locally or publishing
 

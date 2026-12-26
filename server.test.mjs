@@ -216,3 +216,40 @@ test('independent activities need no PDF and extensions retain their source', as
   assert.ok(invalid.warnings.some((message) => message.includes('MissingPage')))
   assert.deepEqual(invalid.books, books)
 })
+
+test('the shelf only browses and loads the common search module', async (t) => {
+  const get = await start(t)
+  const html = await (await get('/')).text()
+  assert.doesNotMatch(
+    html,
+    /<dialog|<form|<textarea|localStorage|Plan activity/i,
+  )
+  assert.match(html, /type="search"/)
+  assert.equal((await get('/search.mjs')).status, 200)
+  assert.equal((await get('/planner.js')).status, 404)
+})
+
+test('a fresh agent can locate a topic, both chapter 2s and existing activities without the server', async () => {
+  const { execFileSync } = await import('node:child_process')
+  const find = (...args) =>
+    JSON.parse(
+      execFileSync(process.execPath, ['find.mjs', '--book', 'g8', ...args], {
+        encoding: 'utf8',
+      }),
+    ).results[0]
+  const byPage = find('--page', '236')
+  const topic = byPage.chapters[0].topics[0]
+  assert.match(topic.folder, /3\.3\.1-Tangent-Ratio$/)
+  assert.equal(find('Tangent ratio').chapters[0].topics[0].folder, topic.folder)
+  assert.equal(find('--chapter', '2').chapters.length, 2)
+  assert.ok(
+    find('--chapter', '3').chapters[0].activities.some((a) =>
+      a.manifest.endsWith('/Elevation/activity.json'),
+    ),
+  )
+  assert.ok(
+    find('--page', '222').chapters[0].activities.every((a) =>
+      a.pdf.includes('222'),
+    ),
+  )
+})

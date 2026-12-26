@@ -2,6 +2,16 @@
 
 **Bringing in existing work?** Start with [Archiving an activity](ARCHIVING.md). Check its origin, destination and delivery mode before copying anything.
 
+## Pick up a request in any chat
+
+Accept ordinary conversation in a new, ongoing or external chat. The parent never needs to browse the shelf, run a command or reconstruct earlier messages. Use available context and ask only about unresolved choices.
+
+1. Locate the owner's checkout of [Hanner Mathematics Workbook](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook). Check `git remote -v` and `git status --short --branch` for the destination and unsaved work. A remote checkout cannot reveal another computer's local changes.
+2. Match the book and edition in `book.json`. Use the topic maps and original PDF to distinguish printed pages from PDF positions. From the repository root, search with `npm run find -- --book g8 --page 236` or `npm run find -- --book g8 "Tangent ratio"`. Neither search needs a server.
+3. Read matching `activity.json` files and inspect the actual entries. Use `git log -n 5 --oneline -- <topic-folder>` and the local diff to identify revisions. Preserve unrelated changes and distinguish updates from alternative designs. Ask about private decisions only if they affect this task.
+
+## Work and delivery
+
 - Keep one top-level folder per book and edition. Never mix page numbers or chapter numbering across books.
 - Confirm the requested scope from the conversation. A reserved folder is an intentional gap. Only implement topics the user asks for.
 - Use English for authored files, interface text and commits. Preserve the original source documents and their pagination.

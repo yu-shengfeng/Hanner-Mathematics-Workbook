@@ -1,59 +1,39 @@
-# A parent’s guide to the maths shelf
+# A parent’s guide to the maths collection
 
-Choose **one chapter or part of a chapter per conversation**. The six G8 activities are samples. A topic marked **Reserved** in a [workbook map](G8-S1-New-Work-Book-6.11/README.md#topic-maps) is a place for future work. You decide what to add next.
+**Ask in your own words in any chat.** Start a new conversation, continue an existing one or talk to an agent working outside this project. You can ask for one chapter, one question or just the step that is confusing. You never need to open the shelf or run commands.
 
-## 1. Plan one activity
+## Start with the difficulty
 
-On a Mac, double-click [Open-Library.command](Open-Library.command). You can also ask the assistant to start the shelf or run `npm start` from the repository root. Open [the local shelf](http://127.0.0.1:4173/) in a desktop browser. Choose a book and chapter. Click the chapter title to bookmark it. Search for a PDF page such as **236** or expand **workbook topics**. Click **Plan activity** beside the chapter or a specific topic. Choosing a topic fills in the section and page range. Edit the request, click **Copy request** and paste it into the conversation. You can also ask in your own words.
+> The student thinks a bigger triangle always gives a bigger tangent. Look at the three triangles on page 107 of the G8 workbook. What would help her see why the ratio stays the same?
 
-The planner keeps **one draft and status per chapter or topic** in this browser. Save a copy before replacing a draft or clearing browser data. The planner works locally and sends nothing to chat or GitHub. Update the status as you go.
+Give whatever details you know. The assistant checks the book and edition, matches the printed page to its PDF position and looks for earlier work. The six G8 activities are samples. A reserved topic is space for future work.
 
-**Draft → Preview → Changes requested → Approved → Delivered**
+> Try a small local preview. Let her resize the 60° triangle while watching opposite ÷ adjacent. Start with the measurements in the book.
 
-Skip **Changes requested** if the first preview works. Changing a status only records your decision. It does not publish the activity.
+Ask for a direct preview link or a walkthrough in chat. If the first design misses the point, describe what happened.
 
-Give the book and edition, chapter or section, and one thing the student finds difficult. Include an exercise number or page if you know it. Ask for a short animation, a diagram to manipulate, or a recommendation. You can copy this request and change the details.
+> She noticed the lengths changing but missed the ratio. Keep the ratio visible and highlight the two matching sides.
 
-> Use G8 S1 New Work Book 6.11, Chapter 3, §3.3.1, PDF page 235 (printed page 107). The student thinks a larger triangle always gives a larger tangent. Check the three triangles in the book. Suggest one small activity before building anything.
+## Review and save
 
-Ask for the section title, PDF position counted from the cover, printed page and example to be checked against the book. If you request a whole chapter, choose one difficult example for the first preview.
+- Does the example match the original page? Can you restore the book’s values?
+- Do the diagram and calculation agree as the values change?
+- Can the student explain the idea in her own words?
 
-## 2. Try one small sample
+Say “local only” to leave the changes on this computer, “make a local Git commit” to save a checkpoint, or “push the approved version to GitHub” to publish it. The assistant can confirm the destination and report the saved revision. This repository is public. Keep student names, answers, scores and personal screenshots private.
 
-> Build just the 60° comparison. Let me resize the triangle and watch opposite ÷ adjacent. Start with the book’s measurements. Keep this preview local only.
+## Continue in another chat
 
-Open the activity from the shelf. Use the original page link to compare the diagrams. In the six samples it is called **View original page**. Ask the student to predict a result before moving anything.
+If the agent needs help finding the project, share [Hanner Mathematics Workbook](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook). An agent with access to your working copy can check local changes, existing activities and saved versions without the previous conversation. An agent with only the public link can see published work. Mention any decision that was made only in chat.
 
-Give feedback on what happened and what should change.
+> Find the latest tangent activity. Leave it intact and suggest one follow-up for Exercise 3C.
 
-> The student watched the changing lengths but missed the ratio. Keep the ratio visible and highlight the matching sides. Show me the revised preview before moving on.
-
-## 3. Check the result together
-
-- [ ] The title, section, page and example match the book.
-- [ ] Printed values are easy to restore. Extra examples are clearly labelled.
-- [ ] The diagram and calculation agree when the controls move.
-- [ ] For activities with questions, reset works and answers get useful feedback.
-- [ ] The student can explain the key idea in their own words.
-
-## 4. Choose how to save the approved version
-
-| Say this | What happens |
-| --- | --- |
-| “Local only.” | Changes stay on this computer without a Git commit. |
-| “Make a local Git commit.” | Save a checkpoint on this computer and report its commit ID. |
-| “Push the approved change to GitHub.” | Name the repository and branch. Ask for the verified revision link. |
-
-This repository is public. Keep names, scores, student work and personal screenshots private. Check permission before sharing new book pages.
-
-Keep the book, section and approved commit ID for next time. To go back, ask to preview the earlier checkpoint first. For a published change, request a revert commit that preserves history.
-
-> Continue from the approved tangent activity. Keep it unchanged. Check Exercise 3C in the same section and propose one follow-up question. Local preview only.
+To go back, ask for a preview of an earlier version. A published change can be undone with a new commit that preserves the history.
 
 ## Bring in finished work
 
-Send the following request to the agent that made the activity. Include the files or a link it can access. You can ask for any layout or method.
+Point the agent to the files or website. Ask for a copy with its assets or a live link.
 
-> Archive the finished activity in [Hanner Mathematics Workbook](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook). Follow [the archive guide](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/blob/main/ARCHIVING.md). Keep the original project intact. Save a working copy with its assets. Verify any source question, label changes to it, and keep alternative explanations separate. If the source is uncertain, use the local Inbox. Show me the shelf link and checks before making a commit. Local preview only.
+> Archive this activity in [Hanner Mathematics Workbook](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook). Follow the [archive guide](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/blob/main/ARCHIVING.md). Keep the original intact and show me a local preview.
 
-If the work is entirely your own, say that it belongs in **Independent activities → Originals**. For a live website you can request a link instead of a snapshot. Say whether the agent should leave the work on this computer, commit it locally or push it to the public repository.
+The agent checks the source and keeps alternative designs separate. Original work can stand on its own. Work with an uncertain source stays in the local Inbox until its origin is confirmed.
