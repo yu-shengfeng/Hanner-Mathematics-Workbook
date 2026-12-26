@@ -2,6 +2,5 @@ node_modules/
 .DS_Store
 *.pdf
 .playwright-cli/
-
-!reference/books/G8-S1-New-Work-Book-6.11.pdf
-!reference/books/Cambridge-IGCSE-Mathematics-Core-and-Extended-Second-Edition.pdf
+!G8-S1-New-Work-Book-6.11/reference/G8-S1-New-Work-Book-6.11.pdf
+!Cambridge-IGCSE-Mathematics-Core-and-Extended-Second-Edition/reference/Cambridge-IGCSE-Mathematics-Core-and-Extended-Second-Edition.pdf

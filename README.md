@@ -1,40 +1,79 @@
 # Hanner Mathematics Lab
 
-Six interactive activities for a desktop browser. Move a point, try a prediction, or take a proof apart. Each activity has a quick check with a hint and an explanation.
+**Skills used** · `pdf` for source pages and pagination, `frontend-skill` for the desktop layout, and `playwright` for browser checks. The 3D scene uses Three.js. The other activities use SVG and JavaScript. The standalone file needs no plugins.
 
-**[Download the standalone lab](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/raw/refs/heads/main/index.html)** and open the saved `index.html` in a desktop browser. If GitHub shows the source, use **Download raw file**. The lab runs offline. It needs no account or installation.
+**[Download the six interactive samples](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/raw/refs/heads/main/G8-S1-New-Work-Book-6.11/index.html)** and open the saved HTML file in a desktop browser. For a first experiment, open **Pythagoras’ theorem**, choose **Try puzzle**, then **View original page**. Move the five pieces while comparing them with the drawing on printed page 95.
 
-## Try a first experiment
+## Books
 
-Open **Elevation & depression**. Predict what will happen to the angle at the top of the tower as the house moves closer. Switch to **Side view** and use the distance slider. Can you make both angles 45°? The model shows how the ratio of the height difference to the horizontal distance changes.
+| Book | Complete source | Interactive coverage |
+| --- | --- | --- |
+| [G8 S1 New Work Book 6.11](G8-S1-New-Work-Book-6.11/) | [278-page PDF](G8-S1-New-Work-Book-6.11/reference/G8-S1-New-Work-Book-6.11.pdf) | Six samples across five chapters. [Open the topic maps](G8-S1-New-Work-Book-6.11/README.md#topic-maps). |
+| [Cambridge IGCSE Mathematics · Core and Extended, second edition](Cambridge-IGCSE-Mathematics-Core-and-Extended-Second-Edition/) | [714-page PDF](Cambridge-IGCSE-Mathematics-Core-and-Extended-Second-Edition/reference/Cambridge-IGCSE-Mathematics-Core-and-Extended-Second-Edition.pdf) | Six units and 24 chapter folders. All reserved. |
 
-## Workbook connections
+To keep both complete books locally, download the repository ZIP and extract it. The standalone lab includes the original pages for its six activities. The complete books live separately in their own folders.
 
-The references below point to selected activities in *G8 S1 New Work Book 6.11*. PDF numbers count from the cover. Print numbers follow the page footers. The chapter numbers follow the source sections, so they are not consecutive. The original PDF and page images are not included.
+## Where things go
 
-| Chapter and source | PDF | Print | What to try |
-| --- | --- | --- | --- |
-| [1 · §1.1.2, Example 6(a)](01-Algebraic-Expansions-and-Factorisations/Expansion/) | 96–97 | 97–98 | Split WXYZ into four rectangles. Change p in (p + 2)(p + 5) and check which terms combine. |
-| [2 · §2.3, Example 16](02-Indices-and-Standard-Form/Negative-Indices/) | 169–170 | 170–171 | Cancel factors in 6³ ÷ 6⁵. Change the indices and predict where factors remain. |
-| [3 · §3.1, Steps 1–4](03-Pythagoras-Theorem-and-Trigonometry/Pythagoras/) | 222–223 | 94–95 | Move five pieces into the square on the hypotenuse. Compare the areas before and after the move. |
-| [3 · Review item 5](03-Pythagoras-Theorem-and-Trigonometry/Elevation/) | 13–14 | 13–14 | Rotate the house and tower, then use the side view to identify equal alternate interior angles. |
-| [4 · Review items 1, 2 and 6](04-Coordinate-Geometry/Straight-Lines/) | 17–18, 21 | 17–18, 21 | Change the gradient and intercept. Find where y = x + 5 and y = 0.5x + 15 agree. |
-| [6 · §6.2.2, angle sum activity](06-Triangles-Polygons-and-Congruence/Angle-Sum/) | 25–26 | 26–27 | Drag the vertices of ABC and join the three corners into one straight angle. |
+Each top-level content directory is one book and edition. Chapter numbers only have meaning inside that book. Follow the printed unit and chapter hierarchy where it exists.
 
-The adjustable values, tower model units, challenges and feedback are original teaching aids. The sample covers these six topics only. Changing the scale of the area model preserves the relative lengths within each example.
+```text
+<Book-title-and-edition>/
+  README.md                     Scope, source edition and page map
+  reference/
+    <book-title>.pdf            Complete original book
+    pages/<PDF-number>.jpg      Reference pages for active lessons
+  <unit-if-present>/
+    <chapter-number-and-title>/
+      <topic>/
+        .gitkeep                Empty reservation
+        OR
+        lesson.js               Interactive source
+        index.html              Generated shortcut
+  docs/                         Topic maps and page notes
+  shared/                       Catalogue, navigation, page viewer and styles
+  scripts/                      Source page rendering tools
+  tests/                        Checks for the book
+  build.mjs                     Offline build for this book
+  index.html                    Generated desktop lab for this book
+```
 
-**Reset** restores the current activity. A correct quick check marks that activity complete on this browser when local storage is available. No results leave the device.
+A reference-only book needs just its PDF, map and reserved chapters. Git tracks empty folders through a zero-byte `.gitkeep`. Only entries in the book’s catalogue appear in the student interface. Keep any work in progress outside the catalogue until it is ready to review.
 
-## Development
+## Add one activity
 
-Each topic folder contains a source module and an entry page. The shared catalogue holds page references and quick checks. The build packages the modules, styles and Three.js into the root HTML file.
+1. Choose the book, edition, source pages and one question the learner should be able to answer. Find the reserved folder in its map. For example, the tangent ratio belongs in [3.3.1-Tangent-Ratio](G8-S1-New-Work-Book-6.11/03-Pythagoras-Theorem-and-Trigonometry/3.3.1-Tangent-Ratio/).
+2. Implement `lesson.js` in that folder and remove its placeholder. Use [an existing lesson](G8-S1-New-Work-Book-6.11/04-Coordinate-Geometry/Straight-Lines/lesson.js) as a guide. The default export receives `{ stage, controls, setPage }` and can return a cleanup function. Keep the diagram, controls and feedback in English. Prefer a prediction and a visible consequence over copying a static illustration.
+3. Add an entry to the book’s [catalogue](G8-S1-New-Work-Book-6.11/shared/catalog.js). Keep the ID stable and unique. Set the folder relative to the book. Include the source section, a question, answer options, a zero-based correct answer, a useful hint and the explanation.
+4. List source pages as `[PDF position, printed page, short heading]` in `pages`. The first page opens by default. Call `setPage(pdfPosition)` when a step changes the reference. Use the [page rendering instructions](G8-S1-New-Work-Book-6.11/README.md#render-source-pages). Check the displayed page against the original before sharing.
+5. Update the topic map, build, test and inspect the desktop lab offline. Check the original page button, formulae, reset, wrong answer, correct answer and keyboard controls. Commit the generated HTML alongside its sources. Do not hand-edit the generated files.
 
-Use Node.js 22 and npm to rebuild from source.
+## Add another book
+
+Create a sibling folder named for the book and edition. Record its title, source PDF, page numbering and actual chapter headings in its README. Reserve the requested sections and add the book to the table above. Keep separate editions in separate folders, since a page reference may no longer identify the same exercise. Before adding its first activity, set up that book’s catalogue and build entry, adapt the shortcut depth for any unit folders, and register the book in the root npm scripts. The current build targets the G8 workbook only.
+
+## Working locally or publishing
+
+For a new request, establish the book, the target section, the learner’s goal and the delivery preference. When the destination is unclear, ask **“Should I keep this on your computer, make a local Git commit, or push it to GitHub? If pushing, which repository and branch?”** Use an existing explicit choice when available.
+
+| Choice | What the maintainer does |
+| --- | --- |
+| Local preview | Build and share the local HTML path. Leave changes uncommitted. |
+| Local Git | Review the file list and commit just the agreed changes. Leave the remote untouched. |
+| GitHub | Verify the destination, branch and visibility. Push the agreed commit and verify the remote revision. Use a review branch if requested. |
+
+This repository is public. Confirm permission for new books, scans and other third-party files before publishing them. Only the two named PDFs are exempt from the PDF ignore rule. Never commit student answers, personal records, access tokens or local account paths. The source books retain their original notices and languages.
+
+## Build and check
+
+With Node.js 22 and npm, run these commands from the repository root.
 
 ```sh
 npm ci
 npm run build
 npm test
+git status --short
+git diff --stat
 ```
 
-Commit the rebuilt HTML with source changes. The tower scene uses [Three.js](THREE-LICENSE.txt) with an SVG fallback when WebGL is unavailable.
+The build and tests never push to GitHub. After a local commit, verify the selected remote with `git remote -v`. Publish only when requested. To undo a shared change, prefer a new revert commit so that other copies retain a consistent history.

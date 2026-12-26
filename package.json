@@ -2,7 +2,14 @@
   "name": "hanner-mathematics-workbook",
   "type": "module",
   "private": true,
-  "scripts": {"build":"node build.mjs", "test":"node --test tests/*.test.js"},
-  "dependencies":{"three":"0.181.2"},
-  "devDependencies":{"esbuild":"0.27.4"}
+  "scripts": {
+    "build": "cd G8-S1-New-Work-Book-6.11 && node build.mjs",
+    "test": "cd G8-S1-New-Work-Book-6.11 && node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "three": "0.181.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.4"
+  }
 }
