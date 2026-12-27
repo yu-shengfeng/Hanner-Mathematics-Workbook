@@ -36,7 +36,7 @@ export default function start(mounts, pages, lessons, single) {
   let cleanup, i, active, setPage
   $('#app').innerHTML = `
     <header class="mast"><div class="rail">
-      <a href="${home}" class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#007965" d="M2 32L13 4H21L10 32ZM16 32L27 4H35L24 32Z"/><path fill="#f5b846" d="M2 14H27L24 22H2Z"/></svg>Hanner</a>
+      <a href="${home}" class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#007965" d="M2 32L13 4H21L10 32ZM16 32L27 4H35L24 32Z"/><path fill="#f5b846" d="M2 14H27L24 22H2Z"/></svg>Hannah</a>
       <span class="bookname">Mathematics Lab</span>
       <div class="chapterIndex"></div>
       ${hosted?'<a class="shelf-link" href="/?book=g8">← All books</a>':''}
@@ -79,7 +79,7 @@ export default function start(mounts, pages, lessons, single) {
     )
     $('.layout').classList.remove('compare')
     active = lessons[i]
-    document.title = active.label + ' · Hanner'
+    document.title = active.label + ' · Hannah'
     $('.chapterIndex').textContent =
       single ? active.chapter : 'Activity ' + (i + 1) + ' of ' + lessons.length
     progress()

@@ -50,7 +50,7 @@ async function buildPage(selection, output, single) {
     ? '<!--' + (await source('THREE-LICENSE.txt')) + '-->'
     : ''
   const html =
-    '<!doctype html>\n<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Hanner · Mathematics Lab</title>' +
+    '<!doctype html>\n<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Hannah · Mathematics Lab</title>' +
     license +
     '\n<style>' +
     css +

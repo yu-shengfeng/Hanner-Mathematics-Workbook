@@ -1,6 +1,6 @@
 # Archiving an activity
 
-Use this guide to bring an existing explanation, simulation, video or app into [Hanner Mathematics Lab](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook). Create and preview in any workspace. Archive only when the owner asks. Keep each design independently openable.
+Use this guide to bring an existing explanation, simulation, video or app into [Hannah Mathematics Lab](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook). Create and preview in any workspace. Archive only when the owner asks. Keep each design independently openable.
 
 ## What to establish in conversation
 

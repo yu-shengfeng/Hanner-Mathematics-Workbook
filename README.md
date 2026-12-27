@@ -1,4 +1,4 @@
-# Hanner Mathematics Lab
+# Hannah Mathematics Lab
 
 ## Recommended skills used in this collection
 

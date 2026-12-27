@@ -359,7 +359,7 @@ export function shelf(root = libraryRoot) {
         if (name.endsWith('/offline.html'))
           res.setHeader(
             'Content-Disposition',
-            'attachment; filename="Hanner-' + name.split('/')[2] + '.html"',
+            'attachment; filename="Hannah-' + name.split('/')[2] + '.html"',
           )
         return await send(req, res, files.get(name))
       }
@@ -391,6 +391,6 @@ export function shelf(root = libraryRoot) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT || 4173)
   shelf().listen(port, '127.0.0.1', () =>
-    console.log('Hanner Mathematics Library · http://127.0.0.1:' + port + '/'),
+    console.log('Hannah Mathematics Library · http://127.0.0.1:' + port + '/'),
   )
 }

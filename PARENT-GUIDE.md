@@ -24,7 +24,7 @@ Say “local only” to leave the changes on this computer, “make a local Git 
 
 ## Continue in another chat
 
-If the agent needs help finding the project, share [Hanner Mathematics Workbook](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook). An agent with access to your working copy can check local changes, existing activities and saved versions without the previous conversation. An agent with only the public link can see published work. Mention any decision that was made only in chat.
+If the agent needs help finding the project, share [Hannah Mathematics Workbook](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook). An agent with access to your working copy can check local changes, existing activities and saved versions without the previous conversation. An agent with only the public link can see published work. Mention any decision that was made only in chat.
 
 > Find the page with the blue line. Take a copy into this project and make the intersection easier to spot. Show me the result here. Leave the archived version alone.
 
@@ -40,6 +40,6 @@ To go back, ask for a preview of an earlier version. A published change can be u
 
 Point the agent to the files or website. Ask for a copy with its assets or a live link.
 
-> Archive this activity in [Hanner Mathematics Workbook](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook). Follow the [archive guide](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/blob/main/ARCHIVING.md). Keep the original intact and show me a local preview.
+> Archive this activity in [Hannah Mathematics Workbook](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook). Follow the [archive guide](https://github.com/yu-shengfeng/Hanner-Mathematics-Workbook/blob/main/ARCHIVING.md). Keep the original intact and show me a local preview.
 
 The agent checks the source and keeps alternative designs separate. Original work can stand on its own. Work with an uncertain source stays in the local Inbox until its origin is confirmed.

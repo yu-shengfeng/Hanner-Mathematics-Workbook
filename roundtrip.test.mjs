@@ -41,7 +41,7 @@ function blankBook() {
 }
 
 test('archive, retrieve, revise and compare two versions of a single question across clean clones', (t) => {
-  const tmp = realpathSync(mkdtempSync(join(tmpdir(), 'hanner-roundtrip-')))
+  const tmp = realpathSync(mkdtempSync(join(tmpdir(), 'hannah-roundtrip-')))
   t.after(() => rmSync(tmp, { recursive: true, force: true }))
   const env = {
     PATH: process.env.PATH,
